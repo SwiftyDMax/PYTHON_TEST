@@ -1,0 +1,2183 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>Python - חומר עזר מלא</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f6f7f9;color:#222}
+header{position:sticky;top:0;background:#1f3b5c;color:#fff;padding:8px 14px;z-index:2}
+header input{width:340px;padding:6px;font-size:15px;border-radius:4px;border:0}
+nav{background:#fff;padding:8px 14px;border-bottom:1px solid #ddd;line-height:1.9}
+nav a{margin-left:12px;color:#1f3b5c;text-decoration:none;font-size:14px;white-space:nowrap}
+main{padding:10px 18px}
+section{background:#fff;margin:14px 0;padding:8px 14px;border-radius:6px;box-shadow:0 1px 2px #0002}
+h2{color:#1f3b5c;font-size:19px;border-bottom:2px solid #e3e8ee;padding-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border:1px solid #e3e8ee;padding:5px 7px;vertical-align:top;text-align:right}
+th{background:#eef2f6}
+td.c{direction:ltr;text-align:left;font-family:Consolas,monospace;white-space:pre-wrap;color:#0b4a8b}
+td.d{direction:ltr;text-align:left;font-size:13px}
+pre{direction:ltr;text-align:left;background:#0f1720;color:#e6edf3;padding:12px;border-radius:5px;overflow:auto;
+font-family:Consolas,monospace;font-size:13px;line-height:1.45}
+li{margin:4px 0}.hide{display:none}
+h3{font-size:15px;margin:12px 0 4px;color:#333}
+.wrap{position:relative}.wrap pre{padding-top:34px}.cp{position:absolute;top:6px;right:6px;background:#3b82f6;color:#fff;border:0;border-radius:4px;padding:3px 10px;cursor:pointer;font-size:13px}.cp.ok{background:#16a34a}.rec{border-top:1px dashed #e3e8ee}
+</style></head><body>
+<header><b>Python - חומר עזר מלא</b> &nbsp; <input id="q" placeholder="חיפוש (למשל: לקרוס, קובץ, מילון, split, __lt__)"></header>
+<nav><b>איך עושים...?</b>
+<a href="#how1">הדפסה (6)</a>
+<a href="#how2">קלט (6)</a>
+<a href="#how3">תנאים (5)</a>
+<a href="#how4">לולאות (11)</a>
+<a href="#how5">מספרים (10)</a>
+<a href="#how6">מחרוזות (20)</a>
+<a href="#how7">רשימות (25)</a>
+<a href="#how8">set ו-tuple (7)</a>
+<a href="#how9">מילונים (18)</a>
+<a href="#how10">comprehension (3)</a>
+<a href="#how11">מיון, map, filter, lambda (11)</a>
+<a href="#how12">פונקציות ורקורסיה (5)</a>
+<a href="#how13">שגיאות (7)</a>
+<a href="#how14">קבצים (22)</a>
+<a href="#how15">sys.argv (4)</a>
+<a href="#how16">תפריט (2)</a>
+<a href="#how17">מחלקות וירושה (19)</a>
+<a href="#how18">מבנה התכנית (4)</a>
+<br><b>טבלאות וקוד:</b>
+<a href="#t1">פונקציות מובנות (built-ins) - הכי חשובות</a>
+<a href="#t2">מחרוזות str</a>
+<a href="#t3">רשימות list</a>
+<a href="#t4">מילונים dict</a>
+<a href="#t5">set ו-tuple</a>
+<a href="#t6">קבצים, os ו-sys.argv</a>
+<a href="#t7">שגיאות</a>
+<a href="#t8">מחלקות, ירושה ופונקציות קסם</a>
+<a href="#t9">math ו-random</a>
+<a href="#tips">טעויות נפוצות</a>
+<a href="#code1">קוד 01 הדפסה ועיצוב</a>
+<a href="#code2">קוד 02 קלט (input) - תמיד מחזיר מחרוזת!</a>
+<a href="#code3">קוד 03 מספרים וחשבון</a>
+<a href="#code4">קוד 04 מחרוזות - immutable (אי אפשר לשנות תו, יוצרים מחרוזת חדשה)</a>
+<a href="#code5">קוד 05 רשימות - mutable</a>
+<a href="#code6">קוד 06 tuple - כמו רשימה אבל אי אפשר לשנות</a>
+<a href="#code7">קוד 07 set - בלי כפילויות, בלי סדר</a>
+<a href="#code8">קוד 08 מילונים - key: value</a>
+<a href="#code9">קוד 09 תנאים</a>
+<a href="#code10">קוד 10 לולאות (כולל מקוננות)</a>
+<a href="#code11">קוד 11 פונקציות</a>
+<a href="#code12">קוד 12 שגיאות try/except - "אסור לתכנית לקרוס"</a>
+<a href="#code13">קוד 13 קבצים</a>
+<a href="#code14">קוד 14 os ו-sys.argv (פרמטרים בשורת הפקודה)</a>
+<a href="#code15">קוד 15 list / dict / set comprehension</a>
+<a href="#code16">קוד 16 map / filter / zip / lambda / reduce / sorted / enumerate</a>
+<a href="#code17">קוד 17 מחלקות OOP</a>
+<a href="#code18">קוד 18 ירושה</a>
+<a href="#code19">קוד 19 פונקציות קסם (magic / dunder)</a>
+<a href="#code20">קוד 20 תבניות מבחן מוכנות</a>
+<a href="#code21">קוד 21 טעויות נפוצות (לבדוק לפני הגשה!)</a>
+<a href="#api1">כל הפונקציות המובנות (builtins)</a>
+<a href="#api2">כל המתודות של str</a>
+<a href="#api3">כל המתודות של list</a>
+<a href="#api4">כל המתודות של dict</a>
+<a href="#api5">כל המתודות של set</a>
+<a href="#api6">כל המתודות של tuple</a>
+<a href="#api7">math</a>
+<a href="#api8">random</a>
+<a href="#api9">os.path</a></nav><main><section id="how1"><h2>איך עושים...? הדפסה</h2><div class="rec"><h3>1. איך מדפיסים רשימה בלי סוגריים ופסיקים?</h3><pre>lst = [1, 2, 3]
+print(*lst)                 # 1 2 3
+print(*lst, sep=", ")       # 1, 2, 3
+print(" ".join(map(str, lst)))</pre></div><div class="rec"><h3>2. איך מדפיסים כמה דברים באותה שורה בלולאה?</h3><pre>for i in range(5):
+    print(i, end=" ")
+print()                     # ירידת שורה בסוף</pre></div><div class="rec"><h3>3. איך מדפיסים טבלה עם כותרת וקו?</h3><pre>data = [("pen", 3, 3.5), ("notebook", 10, 12.0)]
+print(f"{'name':&lt;10}{'qty':&gt;5}{'price':&gt;8}")
+print("-" * 23)
+for name, qty, price in data:
+    print(f"{name:&lt;10}{qty:&gt;5}{price:&gt;8.2f}")</pre></div><div class="rec"><h3>4. איך מדפיסים מילון יפה, שורה לכל מפתח?</h3><pre>d = {"dana": 90, "avi": 85}
+for key, value in d.items():
+    print(f"{key}: {value}")</pre></div><div class="rec"><h3>5. איך מדפיסים גרשיים, לוכסן ואחוז?</h3><pre>print('He said "hi"', "it's", "a\\b", "50%", "%d%%" % 50, f"{0.5:.0%}")</pre></div><div class="rec"><h3>6. איך מדפיסים רשימה של אובייקטים (כל אחד ב-__str__ שלו)?</h3><pre>class P:
+    def __init__(self, n):
+        self.n = n
+    def __str__(self):
+        return f"P({self.n})"
+
+ps = [P(1), P(2)]
+for p in ps:
+    print(p)
+print([str(p) for p in ps])</pre></div></section>
+<section id="how2"><h2>איך עושים...? קלט</h2><div class="rec"><h3>7. איך קולטים מספר בלי לקרוס אם הקלידו אותיות?</h3><pre>def read_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number")
+
+age = read_int("Age: ")
+print("age:", age)</pre></div><div class="rec"><h3>8. איך קולטים מספר בטווח (למשל 1 עד 10) ושואלים שוב?</h3><pre>def read_in_range(prompt, low, high):
+    while True:
+        text = input(prompt)
+        if text.isdigit() and low &lt;= int(text) &lt;= high:
+            return int(text)
+        print(f"Enter a number between {low} and {high}")
+
+print(read_in_range("Choose 1-10: ", 1, 10))</pre></div><div class="rec"><h3>9. איך קולטים עד שהמשתמש כותב stop?</h3><pre>words = []
+while True:
+    word = input("Word (stop to end): ")
+    if word == "stop":
+        break
+    words.append(word)
+print(words)</pre></div><div class="rec"><h3>10. איך קולטים כמה מספרים בשורה אחת?</h3><pre>while True:
+    try:
+        nums = list(map(int, input("Numbers with spaces: ").split()))
+        break
+    except ValueError:
+        print("Only numbers, with spaces between them")
+print(nums, sum(nums))</pre></div><div class="rec"><h3>11. איך קולטים כן/לא?</h3><pre>answer = input("Continue? (y/n): ").strip().lower()
+print("yes" if answer in ("y", "yes", "כן") else "no")</pre></div><div class="rec"><h3>12. איך קולטים N ציונים וזוכרים אותם ברשימה?</h3><pre>def ask_number(prompt, kind=float):
+    while True:
+        try:
+            return kind(input(prompt))
+        except ValueError:
+            print("Not a number, try again")
+
+n = ask_number("How many? ", int)
+grades = [ask_number(f"Grade {i + 1}: ") for i in range(n)]
+print(grades, sum(grades) / len(grades) if grades else 0)</pre></div></section>
+<section id="how3"><h2>איך עושים...? תנאים</h2><div class="rec"><h3>13. איך מוצאים את הגדול מבין שלושה?</h3><pre>a, b, c = 4, 9, 7
+if a &gt;= b and a &gt;= c:
+    big = a
+elif b &gt;= c:
+    big = b
+else:
+    big = c
+print(big, max(a, b, c))</pre></div><div class="rec"><h3>14. איך מחשבים ציון אות (A/B/C) לפי טווח?</h3><pre>def letter(score):
+    if score &gt;= 90:
+        return "A"
+    elif score &gt;= 80:
+        return "B"
+    elif score &gt;= 70:
+        return "C"
+    return "F"
+
+print([letter(s) for s in (95, 85, 72, 40)])</pre></div><div class="rec"><h3>15. איך בודקים שנה מעוברת / משולש חוקי?</h3><pre>def leap(y):
+    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+
+def triangle(a, b, c):
+    return a + b &gt; c and a + c &gt; b and b + c &gt; a
+
+print(leap(2024), leap(1900), triangle(3, 4, 5), triangle(1, 1, 5))</pre></div><div class="rec"><h3>16. איך כותבים תנאי בשורה אחת?</h3><pre>x = 7
+print("even" if x % 2 == 0 else "odd")
+sign = "positive" if x &gt; 0 else "zero" if x == 0 else "negative"
+print(sign)</pre></div><div class="rec"><h3>17. איך בודקים כמה תנאים יחד (and / or / not / in)?</h3><pre>age, name = 17, "dana"
+print(13 &lt;= age &lt;= 19, age &gt; 18 or name == "dana", not name, name in ("dana", "avi"))</pre></div></section>
+<section id="how4"><h2>איך עושים...? לולאות</h2><div class="rec"><h3>18. איך מדפיסים משולש / פירמידה של כוכביות?</h3><pre>n = 3
+for i in range(1, n + 1):
+    print("*" * i)
+for i in range(1, n + 1):
+    print(" " * (n - i) + "*" * (2 * i - 1))</pre></div><div class="rec"><h3>19. איך מדפיסים לוח כפל?</h3><pre>for i in range(1, 4):
+    print(" ".join(f"{i * j:3}" for j in range(1, 4)))</pre></div><div class="rec"><h3>20. איך יוצאים משתי לולאות מקוננות?</h3><pre>found = None
+for i in range(5):
+    for j in range(5):
+        if i * j == 6:
+            found = (i, j)
+            break
+    if found:
+        break
+print(found)</pre></div><div class="rec"><h3>21. איך עוברים על רשימה מהסוף להתחלה?</h3><pre>lst = [1, 2, 3]
+for x in reversed(lst):
+    print(x, end=" ")
+print()
+for i in range(len(lst) - 1, -1, -1):
+    print(lst[i], end=" ")
+print()</pre></div><div class="rec"><h3>22. איך מוחקים מרשימה בזמן מעבר (בלי באג)?</h3><pre>lst = [1, 2, 3, 4]
+lst = [x for x in lst if x % 2]      # לא remove בתוך for!
+print(lst)</pre></div><div class="rec"><h3>23. איך סופרים / סוכמים בלולאת while?</h3><pre>n, total, count = 1234, 0, 0
+while n &gt; 0:
+    total += n % 10
+    count += 1
+    n //= 10
+print(total, count)</pre></div><div class="rec"><h3>24. איך עושים משחק ניחוש עם מספר ניסיונות?</h3><pre>secret, tries = 7, 0
+while tries &lt; 3:
+    tries += 1
+    try:
+        guess = int(input("Guess: "))
+    except ValueError:
+        print("numbers only")
+        continue
+    if guess == secret:
+        print("Correct!")
+        break
+    print("higher" if guess &lt; secret else "lower")
+else:
+    print("No more tries. It was", secret)</pre></div><div class="rec"><h3>25. איך מדפיסים משולש של מספרים (לולאה מקוננת)?</h3><pre>for i in range(1, 5):
+    for j in range(1, i + 1):
+        print(j, end=" ")
+    print()</pre></div><div class="rec"><h3>26. איך מחשבים סכום סדרה (1 + 1/2 + 1/3 ...)?</h3><pre>n = 5
+print(sum(1 / i for i in range(1, n + 1)))</pre></div><div class="rec"><h3>27. איך עוברים על כל הזוגות ברשימה (בלי חזרות)?</h3><pre>lst = [1, 2, 3]
+for i in range(len(lst)):
+    for j in range(i + 1, len(lst)):
+        print(lst[i], lst[j])</pre></div><div class="rec"><h3>28. איך משתמשים ב-for ... else (לא נמצא)?</h3><pre>for x in [1, 3, 5]:
+    if x % 2 == 0:
+        print("found even", x)
+        break
+else:
+    print("no even number")</pre></div></section>
+<section id="how5"><h2>איך עושים...? מספרים</h2><div class="rec"><h3>29. איך בודקים אם מחרוזת היא מספר (גם שלילי ועשרוני)?</h3><pre>def is_number(text):
+    try:
+        float(text)
+        return True
+    except ValueError:
+        return False
+
+print(is_number("3.5"), is_number("-2"), is_number("abc"))</pre></div><div class="rec"><h3>30. איך מחלקים בלי לקרוס בחילוק ב-0?</h3><pre>def divide(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+print(divide(10, 4), divide(1, 0))</pre></div><div class="rec"><h3>31. איך מעגלים ל-2 ספרות אחרי הנקודה?</h3><pre>x = 3.14159
+print(round(x, 2), f"{x:.2f}", "%.2f" % x)</pre></div><div class="rec"><h3>32. איך מוצאים סכום ספרות / ספרה אחרונה / מספר הפוך?</h3><pre>n = 1234
+print(sum(int(d) for d in str(n)), n % 10, int(str(n)[::-1]))</pre></div><div class="rec"><h3>33. איך בודקים אם מספר ראשוני?</h3><pre>def is_prime(n):
+    if n &lt; 2:
+        return False
+    return all(n % d != 0 for d in range(2, int(n ** 0.5) + 1))
+
+print([n for n in range(20) if is_prime(n)])</pre></div><div class="rec"><h3>34. איך בודקים זוגי/אי זוגי ומתחלק ב?</h3><pre>n = 15
+print(n % 2 == 0, n % 2 == 1, n % 5 == 0)</pre></div><div class="rec"><h3>35. איך מוצאים ממוצע, מקסימום ומינימום של רשימה (גם ריקה)?</h3><pre>nums = [4, 8, 6]
+avg = sum(nums) / len(nums) if nums else 0
+print(avg, max(nums, default=None), min([], default=None))</pre></div><div class="rec"><h3>36. איך ממירים בין בסיסים (בינארי, הקסה)?</h3><pre>print(bin(10), int("1010", 2), hex(255), int("ff", 16))</pre></div><div class="rec"><h3>37. איך מגרילים מספר / בוחרים איבר / מערבבים?</h3><pre>import random
+print(random.randint(1, 6), random.choice(["a", "b", "c"]))
+lst = [1, 2, 3]
+random.shuffle(lst)
+print(lst)</pre></div><div class="rec"><h3>38. איך מחשבים עצרת, חזקה, שורש, gcd?</h3><pre>import math
+print(math.factorial(5), 2 ** 10, math.sqrt(16), math.gcd(12, 18))</pre></div></section>
+<section id="how6"><h2>איך עושים...? מחרוזות</h2><div class="rec"><h3>39. איך הופכים מחרוזת / בודקים פלינדרום?</h3><pre>s = "Racecar"
+print(s[::-1], s.lower() == s.lower()[::-1])</pre></div><div class="rec"><h3>40. איך סופרים אותיות/מילים/תנועות?</h3><pre>s = "Hello World"
+print(len(s), len(s.split()), sum(1 for c in s.lower() if c in "aeiou"), s.count("l"))</pre></div><div class="rec"><h3>41. איך מוצאים מקום של תת-מחרוזת בלי לקרוס אם אין?</h3><pre>s = "hello world"
+pos = s.find("xyz")          # find מחזיר -1, index היה קורס
+print(pos, s.find("world"))</pre></div><div class="rec"><h3>42. איך מחליפים מילה / מוחקים תווים?</h3><pre>s = "I like cats. cats are cute"
+print(s.replace("cats", "dogs"), s.replace(".", ""), "".join(c for c in s if c.isalpha() or c == " "))</pre></div><div class="rec"><h3>43. איך מפרקים שורה לחלקים ומנקים רווחים?</h3><pre>line = " dana , 17 , 90 "
+parts = [p.strip() for p in line.split(",")]
+print(parts)</pre></div><div class="rec"><h3>44. איך מחברים רשימה למחרוזת?</h3><pre>print(", ".join(["a", "b", "c"]), "".join(map(str, [1, 2, 3])))</pre></div><div class="rec"><h3>45. איך בודקים אם מחרוזת מתחילה/נגמרת/מכילה?</h3><pre>name = "report.txt"
+print(name.startswith("rep"), name.endswith(".txt"), "port" in name)</pre></div><div class="rec"><h3>46. איך מצפינים בקיסר (מזיזים אותיות)?</h3><pre>def caesar(text, shift):
+    out = ""
+    for c in text:
+        if c.isalpha():
+            base = ord("a") if c.islower() else ord("A")
+            out += chr((ord(c) - base + shift) % 26 + base)
+        else:
+            out += c
+    return out
+
+print(caesar("Hello, World", 3), caesar(caesar("abc", 3), -3))</pre></div><div class="rec"><h3>47. איך הופכים כל מילה / האות הראשונה גדולה?</h3><pre>s = "hello big world"
+print(" ".join(w[::-1] for w in s.split()), s.title(), s.capitalize())</pre></div><div class="rec"><h3>48. איך סופרים כל אות כמה פעמים?</h3><pre>counts = {}
+for c in "banana":
+    counts[c] = counts.get(c, 0) + 1
+print(counts)</pre></div><div class="rec"><h3>49. איך מיישרים טבלה בהדפסה?</h3><pre>rows = [("dana", 90.5), ("avi", 7)]
+for name, g in rows:
+    print(f"{name:&lt;10}{g:&gt;8.1f}")</pre></div><div class="rec"><h3>50. איך בודקים אם שתי מילים הן אנגרמה?</h3><pre>def anagram(a, b):
+    return sorted(a.lower().replace(" ", "")) == sorted(b.lower().replace(" ", ""))
+
+print(anagram("listen", "silent"), anagram("abc", "abd"))</pre></div><div class="rec"><h3>51. איך מוצאים את המילה הכי ארוכה במשפט?</h3><pre>s = "the quick brown fox"
+print(max(s.split(), key=len))</pre></div><div class="rec"><h3>52. איך מנקים סימני פיסוק ממשפט ומפרקים למילים?</h3><pre>s = "Hello, world! Hello again."
+words = ["".join(c for c in w if c.isalnum()).lower() for w in s.split()]
+print([w for w in words if w])</pre></div><div class="rec"><h3>53. איך בודקים סיסמה חזקה (אורך, ספרה, אות גדולה)?</h3><pre>def strong(p):
+    return len(p) &gt;= 8 and any(c.isdigit() for c in p) and any(c.isupper() for c in p)
+
+print(strong("abc"), strong("Abcdefg1"))</pre></div><div class="rec"><h3>54. איך מסירים אותיות כפולות / רווחים מיותרים?</h3><pre>s = "  hello    world  "
+print(" ".join(s.split()), "".join(dict.fromkeys("banana")))</pre></div><div class="rec"><h3>55. איך מחליפים אותיות קטנות/גדולות והופכים כל אות?</h3><pre>s = "Hello"
+print(s.swapcase(), "".join(c.upper() if i % 2 == 0 else c.lower() for i, c in enumerate(s)))</pre></div><div class="rec"><h3>56. איך דוחסים מחרוזת (aaabb -&gt; a3b2)?</h3><pre>def compress(s):
+    if not s:
+        return ""
+    out, count = "", 1
+    for i in range(1, len(s)):
+        if s[i] == s[i - 1]:
+            count += 1
+        else:
+            out += s[i - 1] + str(count)
+            count = 1
+    return out + s[-1] + str(count)
+
+print(compress("aaabbc"))</pre></div><div class="rec"><h3>57. איך חותכים מחרוזת (התחלה, סוף, כל תו שני)?</h3><pre>s = "abcdefgh"
+print(s[:3], s[-3:], s[2:5], s[::2], s[1::2], s[::-1])</pre></div><div class="rec"><h3>58. איך הופכים מחרוזת לרשימת תווים ולהפך?</h3><pre>s = "abc"
+chars = list(s)
+chars[0] = "X"
+print(chars, "".join(chars))</pre></div></section>
+<section id="how7"><h2>איך עושים...? רשימות</h2><div class="rec"><h3>59. איך ניגשים לאיבר בלי לקרוס אם המקום לא קיים?</h3><pre>lst = [1, 2, 3]
+i = 10
+print(lst[i] if 0 &lt;= i &lt; len(lst) else None)</pre></div><div class="rec"><h3>60. איך מוחקים איבר בלי לקרוס אם הוא לא ברשימה?</h3><pre>lst = [1, 2, 3]
+if 5 in lst:
+    lst.remove(5)
+print(lst)</pre></div><div class="rec"><h3>61. איך מסירים כפולים (ושומרים על הסדר)?</h3><pre>lst = [3, 1, 3, 2, 1]
+print(list(dict.fromkeys(lst)), sorted(set(lst)))</pre></div><div class="rec"><h3>62. איך מוצאים את המקום של המקסימום?</h3><pre>lst = [4, 9, 2]
+print(lst.index(max(lst)))</pre></div><div class="rec"><h3>63. איך מוצאים את המספר השני הכי גדול?</h3><pre>lst = [4, 9, 9, 7]
+unique = sorted(set(lst))
+print(unique[-2] if len(unique) &gt; 1 else None)</pre></div><div class="rec"><h3>64. איך מפרידים רשימה לזוגיים ואי זוגיים?</h3><pre>lst = [1, 2, 3, 4, 5]
+print([x for x in lst if x % 2 == 0], [x for x in lst if x % 2])</pre></div><div class="rec"><h3>65. איך הופכים רשימה של רשימות לרשימה אחת?</h3><pre>m = [[1, 2], [3], [4, 5]]
+print([x for row in m for x in row])</pre></div><div class="rec"><h3>66. איך עוברים על שתי רשימות ביחד?</h3><pre>names, grades = ["dana", "avi"], [90, 85]
+for name, g in zip(names, grades):
+    print(name, g)</pre></div><div class="rec"><h3>67. איך עוברים על רשימה עם המקום?</h3><pre>for i, x in enumerate(["a", "b"], start=1):
+    print(i, x)</pre></div><div class="rec"><h3>68. איך מעתיקים רשימה (שלא תשתנה המקורית)?</h3><pre>a = [1, 2]
+b = a[:]          # או list(a) או a.copy()
+b.append(3)
+print(a, b)</pre></div><div class="rec"><h3>69. איך יוצרים מטריצה ומדפיסים אותה?</h3><pre>m = [[r * 3 + c for c in range(3)] for r in range(2)]
+for row in m:
+    print(" ".join(f"{x:3}" for x in row))
+print("column 0:", [row[0] for row in m], "transpose:", [list(c) for c in zip(*m)])</pre></div><div class="rec"><h3>70. איך מחלקים רשימה לקבוצות בגודל n?</h3><pre>lst = list(range(7))
+print([lst[i:i + 3] for i in range(0, len(lst), 3)])</pre></div><div class="rec"><h3>71. איך ממזגים שתי רשימות ממוינות?</h3><pre>def merge(a, b):
+    out, i, j = [], 0, 0
+    while i &lt; len(a) and j &lt; len(b):
+        if a[i] &lt;= b[j]:
+            out.append(a[i]); i += 1
+        else:
+            out.append(b[j]); j += 1
+    return out + a[i:] + b[j:]
+
+print(merge([1, 4, 9], [2, 3, 10]))</pre></div><div class="rec"><h3>72. איך מוצאים איברים משותפים לשתי רשימות?</h3><pre>print(sorted(set([1, 2, 3]) &amp; set([2, 3, 4])))</pre></div><div class="rec"><h3>73. איך סופרים כמה איברים עומדים בתנאי?</h3><pre>lst = [5, 12, 7, 20]
+print(sum(1 for x in lst if x &gt; 6), len([x for x in lst if x &gt; 6]))</pre></div><div class="rec"><h3>74. איך מסובבים רשימה (rotate)?</h3><pre>lst = [1, 2, 3, 4, 5]
+k = 2
+print(lst[k:] + lst[:k], lst[-k:] + lst[:-k])</pre></div><div class="rec"><h3>75. איך מוצאים את כל המקומות של ערך?</h3><pre>lst = [1, 2, 1, 3, 1]
+print([i for i, x in enumerate(lst) if x == 1])</pre></div><div class="rec"><h3>76. איך מחשבים סכום מצטבר?</h3><pre>lst = [1, 2, 3, 4]
+running, total = [], 0
+for x in lst:
+    total += x
+    running.append(total)
+print(running)</pre></div><div class="rec"><h3>77. איך מוחקים את כל ההופעות של ערך?</h3><pre>lst = [1, 2, 1, 3]
+print([x for x in lst if x != 1])</pre></div><div class="rec"><h3>78. איך ממיינים בלי sort (bubble / selection)?</h3><pre>def bubble(lst):
+    lst = lst[:]
+    for i in range(len(lst)):
+        for j in range(len(lst) - 1 - i):
+            if lst[j] &gt; lst[j + 1]:
+                lst[j], lst[j + 1] = lst[j + 1], lst[j]
+    return lst
+
+def selection(lst):
+    lst = lst[:]
+    for i in range(len(lst)):
+        m = lst.index(min(lst[i:]), i)
+        lst[i], lst[m] = lst[m], lst[i]
+    return lst
+
+print(bubble([4, 2, 9, 1]), selection([4, 2, 9, 1]))</pre></div><div class="rec"><h3>79. איך מחפשים בחיפוש בינארי ברשימה ממוינת?</h3><pre>def binary_search(lst, x):
+    low, high = 0, len(lst) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if lst[mid] == x:
+            return mid
+        if lst[mid] &lt; x:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1
+
+print(binary_search([1, 3, 5, 7, 9], 7), binary_search([1, 3], 4))</pre></div><div class="rec"><h3>80. איך מחשבים סכום כל שורה וכל עמודה במטריצה?</h3><pre>m = [[1, 2, 3], [4, 5, 6]]
+print([sum(row) for row in m], [sum(col) for col in zip(*m)])
+print([m[i][i] for i in range(min(len(m), len(m[0])))])     # אלכסון</pre></div><div class="rec"><h3>81. איך ממיינים רשימת רשימות לפי עמודה?</h3><pre>rows = [["dana", 17, 90], ["avi", 18, 85], ["eli", 16, 97]]
+print(sorted(rows, key=lambda r: r[2], reverse=True), sorted(rows, key=lambda r: r[1]))</pre></div><div class="rec"><h3>82. איך מוצאים את האיבר הכי נפוץ ברשימה?</h3><pre>lst = [3, 1, 3, 2, 3, 1]
+print(max(set(lst), key=lst.count))</pre></div><div class="rec"><h3>83. איך מוצאים הפרש בין איברים צמודים?</h3><pre>lst = [1, 4, 9, 16]
+print([b - a for a, b in zip(lst, lst[1:])])</pre></div></section>
+<section id="how8"><h2>איך עושים...? set ו-tuple</h2><div class="rec"><h3>84. איך מוצאים מה יש באחד ואין בשני?</h3><pre>a, b = {1, 2, 3}, {2, 3, 4}
+print(a - b, b - a, a ^ b, a &amp; b, a | b)</pre></div><div class="rec"><h3>85. איך מוסיפים ומוחקים מ-set בלי לקרוס?</h3><pre>s = {1, 2}
+s.add(3)
+s.discard(10)        # remove(10) היה קורס
+print(s)</pre></div><div class="rec"><h3>86. איך מחזירים כמה ערכים מפונקציה?</h3><pre>def stats(nums):
+    return min(nums), max(nums), sum(nums) / len(nums)
+
+low, high, avg = stats([4, 8, 6])
+print(low, high, avg)</pre></div><div class="rec"><h3>87. איך ממיינים רשימת tuples לפי האיבר השני?</h3><pre>pairs = [("dana", 90), ("avi", 85), ("eli", 97)]
+print(sorted(pairs, key=lambda p: p[1]), max(pairs, key=lambda p: p[1]))</pre></div><div class="rec"><h3>88. איך מוצאים מילים משותפות לשני משפטים?</h3><pre>a, b = "the cat sat", "the dog sat down"
+print(sorted(set(a.split()) &amp; set(b.split())))</pre></div><div class="rec"><h3>89. איך בודקים אם יש כפולים ברשימה?</h3><pre>lst = [1, 2, 3, 2]
+print(len(lst) != len(set(lst)))</pre></div><div class="rec"><h3>90. איך מפרקים tuple בתוך לולאה ובמילון?</h3><pre>points = [(1, 2), (3, 4)]
+for x, y in points:
+    print(x + y)
+d = {"a": (1, 2)}
+for key, (first, second) in d.items():
+    print(key, first, second)</pre></div></section>
+<section id="how9"><h2>איך עושים...? מילונים</h2><div class="rec"><h3>91. איך קוראים ממילון בלי לקרוס אם אין מפתח?</h3><pre>d = {"dana": 90}
+print(d.get("avi"), d.get("avi", 0), d["dana"] if "dana" in d else None)</pre></div><div class="rec"><h3>92. איך מוחקים ממילון בלי לקרוס?</h3><pre>d = {"a": 1}
+d.pop("x", None)            # בלי שגיאה גם אם אין
+print(d)</pre></div><div class="rec"><h3>93. איך עושים מילון ספירה?</h3><pre>counts = {}
+for w in "a b a c b a".split():
+    counts[w] = counts.get(w, 0) + 1
+print(counts)</pre></div><div class="rec"><h3>94. איך עושים מילון של רשימות (קיבוץ)?</h3><pre>groups = {}
+for name, cls in [("dana", "A"), ("avi", "B"), ("eli", "A")]:
+    groups.setdefault(cls, []).append(name)
+print(groups)</pre></div><div class="rec"><h3>95. איך ממיינים מילון לפי ערך (ובשוויון לפי מפתח)?</h3><pre>d = {"b": 3, "a": 3, "c": 5}
+print(sorted(d.items(), key=lambda kv: (-kv[1], kv[0])))</pre></div><div class="rec"><h3>96. איך מוצאים את המפתח עם הערך הגבוה/הנמוך?</h3><pre>d = {"dana": 90, "avi": 97}
+print(max(d, key=d.get), min(d, key=d.get))</pre></div><div class="rec"><h3>97. איך מחשבים ממוצע לכל תלמיד ממילון של ציונים?</h3><pre>grades = {"dana": [90, 80], "avi": [100], "eli": []}
+print({n: sum(g) / len(g) for n, g in grades.items() if g})</pre></div><div class="rec"><h3>98. איך הופכים מילון (ערך -&gt; מפתח)?</h3><pre>print({v: k for k, v in {"a": 1, "b": 2}.items()})</pre></div><div class="rec"><h3>99. איך בונים מילון משתי רשימות?</h3><pre>print(dict(zip(["a", "b"], [1, 2])))</pre></div><div class="rec"><h3>100. איך מסננים מילון?</h3><pre>d = {"a": 5, "b": 1, "c": 9}
+print({k: v for k, v in d.items() if v &gt; 3})</pre></div><div class="rec"><h3>101. איך עוברים על מילון מקונן?</h3><pre>school = {"dana": {"math": 90, "eng": 80}}
+for name, subjects in school.items():
+    for subject, g in subjects.items():
+        print(name, subject, g)</pre></div><div class="rec"><h3>102. איך מעדכנים ערך שהוא רשימה בתוך מילון (תרגיל הספרייה)?</h3><pre>library = {101: ["Dune", "Herbert", 1965, True]}
+if 101 in library and library[101][3]:
+    library[101][3] = False       # הושאל
+print(library)</pre></div><div class="rec"><h3>103. איך ממיינים מילון לפי מפתח ומדפיסים?</h3><pre>d = {"b": 2, "a": 1}
+for k in sorted(d):
+    print(k, d[k])</pre></div><div class="rec"><h3>104. איך מוצאים את n הגבוהים במילון?</h3><pre>d = {"a": 5, "b": 9, "c": 7, "d": 1}
+print(sorted(d.items(), key=lambda kv: kv[1], reverse=True)[:2])</pre></div><div class="rec"><h3>105. איך מוצאים את כל המפתחות עם הערך המקסימלי (תיקו)?</h3><pre>d = {"a": 9, "b": 9, "c": 1}
+top = max(d.values())
+print(sorted(k for k, v in d.items() if v == top))</pre></div><div class="rec"><h3>106. איך ממזגים שני מילוני ספירה?</h3><pre>a, b = {"x": 1, "y": 2}, {"y": 3, "z": 4}
+merged = dict(a)
+for k, v in b.items():
+    merged[k] = merged.get(k, 0) + v
+print(merged)</pre></div><div class="rec"><h3>107. איך שומרים מילון של אובייקטים לפי מזהה?</h3><pre>class Item:
+    def __init__(self, code, name):
+        self.code, self.name = code, name
+
+items = {}
+for it in [Item(1, "pen"), Item(2, "book")]:
+    items[it.code] = it
+print(items[2].name, [it.name for it in items.values()])</pre></div><div class="rec"><h3>108. איך סופרים כמה פעמים כל ערך (מתוך ערכי מילון)?</h3><pre>d = {"dana": "A", "avi": "B", "eli": "A"}
+count = {}
+for v in d.values():
+    count[v] = count.get(v, 0) + 1
+print(count)</pre></div></section>
+<section id="how10"><h2>איך עושים...? comprehension</h2><div class="rec"><h3>109. איך עושים list comprehension עם תנאי ועם if-else?</h3><pre>nums = range(10)
+print([n * n for n in nums if n % 2 == 0])
+print(["even" if n % 2 == 0 else "odd" for n in range(4)])</pre></div><div class="rec"><h3>110. איך עושים dict / set comprehension?</h3><pre>words = ["apple", "bob", "cat"]
+print({w: len(w) for w in words}, {len(w) for w in words}, {w[0]: w for w in words})</pre></div><div class="rec"><h3>111. איך עושים comprehension מקונן (מטריצה)?</h3><pre>print([[i * j for j in range(1, 4)] for i in range(1, 4)])
+print([(i, j) for i in range(3) for j in range(3) if i != j])</pre></div></section>
+<section id="how11"><h2>איך עושים...? מיון, map, filter, lambda</h2><div class="rec"><h3>112. איך ממיינים לפי כמה תנאים (גבוה לנמוך ואז א-ב)?</h3><pre>students = [("dana", 90), ("avi", 90), ("eli", 70)]
+print(sorted(students, key=lambda s: (-s[1], s[0])))</pre></div><div class="rec"><h3>113. איך ממיינים מחרוזות לפי אורך / אות אחרונה?</h3><pre>words = ["banana", "kiwi", "apple"]
+print(sorted(words, key=len), sorted(words, key=lambda w: w[-1]))</pre></div><div class="rec"><h3>114. איך ממירים רשימת מחרוזות למספרים עם map?</h3><pre>print(list(map(int, ["1", "2", "3"])), list(map(float, "1.5 2".split())))</pre></div><div class="rec"><h3>115. איך מסננים עם filter ו-lambda?</h3><pre>print(list(filter(lambda x: x &gt; 2, [1, 3, 5])), list(filter(lambda w: len(w) &gt; 3, ["hi", "hello"])))</pre></div><div class="rec"><h3>116. איך מחשבים מכפלה / סכום עם reduce?</h3><pre>from functools import reduce
+print(reduce(lambda a, b: a * b, [1, 2, 3, 4]), reduce(lambda a, b: a + b, map(int, "104")))</pre></div><div class="rec"><h3>117. איך משלבים zip + map + filter?</h3><pre>names, grades = ["dana", "avi", "eli"], [90, 60, 85]
+passed = list(map(lambda p: p[0], filter(lambda p: p[1] &gt;= 70, zip(names, grades))))
+print(passed)</pre></div><div class="rec"><h3>118. איך ממיינים אובייקטים לפי תכונה?</h3><pre>class S:
+    def __init__(self, name, g):
+        self.name, self.g = name, g
+
+lst = [S("dana", 90), S("avi", 97)]
+print([s.name for s in sorted(lst, key=lambda s: s.g, reverse=True)])</pre></div><div class="rec"><h3>119. איך משתמשים ב-map על שתי רשימות?</h3><pre>a, b = [1, 2, 3], [10, 20, 30]
+print(list(map(lambda x, y: x + y, a, b)))</pre></div><div class="rec"><h3>120. איך שומרים lambda במשתנה ומעבירים לפונקציה?</h3><pre>square = lambda x: x * x
+def apply(func, lst):
+    return [func(x) for x in lst]
+print(apply(square, [1, 2, 3]), apply(lambda s: s.upper(), ["a", "b"]))</pre></div><div class="rec"><h3>121. איך משתמשים ב-any / all?</h3><pre>nums = [3, 8, 12]
+print(any(n &gt; 10 for n in nums), all(n &gt; 0 for n in nums))</pre></div><div class="rec"><h3>122. איך מוצאים מינימום/מקסימום לפי מפתח (אובייקט / tuple / מחרוזת)?</h3><pre>pairs = [("dana", 90), ("avi", 97)]
+print(max(pairs, key=lambda p: p[1])[0], min(["kiwi", "fig"], key=len))</pre></div></section>
+<section id="how12"><h2>איך עושים...? פונקציות ורקורסיה</h2><div class="rec"><h3>123. איך כותבים פונקציה עם ערך ברירת מחדל ופרמטרים עם שם?</h3><pre>def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}"
+
+print(greet("Dana"), greet("Avi", "Hi"), greet(greeting="Yo", name="Eli"))</pre></div><div class="rec"><h3>124. איך כותבים פונקציה שמקבלת כמה ערכים שרוצים?</h3><pre>def total(*nums):
+    return sum(nums)
+
+def info(**kw):
+    return kw
+
+print(total(1, 2, 3), info(a=1, b=2))</pre></div><div class="rec"><h3>125. איך כותבים רקורסיה (עצרת, פיבונאצ'י, סכום רשימה)?</h3><pre>def fact(n):
+    return 1 if n &lt;= 1 else n * fact(n - 1)
+
+def fib(n):
+    return n if n &lt; 2 else fib(n - 1) + fib(n - 2)
+
+def rsum(lst):
+    return 0 if not lst else lst[0] + rsum(lst[1:])
+
+print(fact(5), [fib(i) for i in range(8)], rsum([1, 2, 3]))</pre></div><div class="rec"><h3>126. איך פונקציה משנה רשימה שקיבלה (ומה לא משתנה)?</h3><pre>def add_item(lst, x):
+    lst.append(x)          # הרשימה המקורית משתנה
+
+def change_num(n):
+    n += 1                 # המספר המקורי לא משתנה
+    return n
+
+a, n = [1], 5
+add_item(a, 2)
+print(a, change_num(n), n)</pre></div><div class="rec"><h3>127. איך מפרקים מספר לגורמים ראשוניים?</h3><pre>def factors(n):
+    out, d = [], 2
+    while n &gt; 1:
+        while n % d == 0:
+            out.append(d)
+            n //= d
+        d += 1
+    return out
+
+print(factors(360))</pre></div></section>
+<section id="how13"><h2>איך עושים...? שגיאות</h2><div class="rec"><h3>128. איך תופסים כל שגיאה ומדפיסים מה קרה?</h3><pre>try:
+    x = [1][5]
+except Exception as e:
+    print(type(e).__name__, e)</pre></div><div class="rec"><h3>129. איך זורקים שגיאה בעצמי כשערך לא חוקי?</h3><pre>def set_age(age):
+    if age &lt; 0:
+        raise ValueError("age must be positive")
+    return age
+
+try:
+    set_age(-1)
+except ValueError as e:
+    print("error:", e)</pre></div><div class="rec"><h3>130. איך בודקים שפונקציה זורקת שגיאה (בדיקה ב-main)?</h3><pre>def check(n):
+    if n &lt;= 0:
+        raise ValueError("bad")
+    return n
+
+try:
+    check(0)
+    print("no error - wrong!")
+except ValueError:
+    print("ValueError as expected")</pre></div><div class="rec"><h3>131. איך מוודאים שקוד ירוץ תמיד (finally)?</h3><pre>try:
+    print(10 / 0)
+except ZeroDivisionError:
+    print("divide by zero")
+finally:
+    print("always")</pre></div><div class="rec"><h3>132. איך תופסים כמה סוגי שגיאות שונים?</h3><pre>def safe(text, lst):
+    try:
+        return lst[int(text)]
+    except ValueError:
+        return "not a number"
+    except IndexError:
+        return "no such place"
+
+print(safe("1", [5, 6]), safe("x", [5]), safe("9", [5]))</pre></div><div class="rec"><h3>133. איך יוצרים סוג שגיאה משלי?</h3><pre>class NotEnoughStock(Exception):
+    pass
+
+def sell(stock, amount):
+    if amount &gt; stock:
+        raise NotEnoughStock(f"only {stock} left")
+    return stock - amount
+
+try:
+    sell(3, 5)
+except NotEnoughStock as e:
+    print("error:", e)</pre></div><div class="rec"><h3>134. איך התכנית לא קורסת אף פעם (עוטפים את main)?</h3><pre>def main():
+    print(int("abc"))
+
+try:
+    main()
+except Exception as e:
+    print("Something went wrong:", e)</pre></div></section>
+<section id="how14"><h2>איך עושים...? קבצים</h2><div class="rec"><h3>135. איך קוראים קובץ בלי לקרוס אם הוא לא קיים?</h3><pre>def read_file(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except FileNotFoundError:
+        print("The file", path, "does not exist")
+        return ""
+
+print(read_file("no_such_file.txt"))</pre></div><div class="rec"><h3>136. איך בודקים אם קובץ קיים לפני שפותחים?</h3><pre>import os
+path = "data.txt"
+if os.path.isfile(path):
+    print(open(path).read())
+else:
+    print("no file:", path)</pre></div><div class="rec"><h3>137. איך כותבים לקובץ בלי לקרוס (למשל תיקייה לא קיימת / אין הרשאה)?</h3><pre>def write_file(path, text):
+    try:
+        with open(path, "w") as f:
+            f.write(text)
+        return True
+    except OSError as e:          # FileNotFoundError, PermissionError ... כולן OSError
+        print("cannot write:", e)
+        return False
+
+print(write_file("out.txt", "hello\n"), write_file("no_folder/x.txt", "hi"))</pre></div><div class="rec"><h3>138. איך יוצרים קובץ אם הוא לא קיים, ומוסיפים לו אם כן?</h3><pre>with open("log.txt", "a") as f:      # "a" יוצר אם אין, ומוסיף לסוף אם יש
+    f.write("new line\n")
+print(open("log.txt").read())</pre></div><div class="rec"><h3>139. איך קוראים קובץ שורה שורה בלי ה-\n?</h3><pre>open("names.txt", "w").write("dana\navi\neli\n")
+with open("names.txt") as f:
+    for line in f:
+        print(line.strip())
+names = open("names.txt").read().splitlines()      # כל השורות כרשימה
+print(names)</pre></div><div class="rec"><h3>140. איך מדלגים על שורות ריקות ושגויות ולא קורסים?</h3><pre>open("grades.txt", "w").write("dana,90\n\nbad line\navi,abc\neli,75\n")
+good, bad = {}, 0
+with open("grades.txt") as f:
+    for line in f:
+        line = line.strip()
+        if not line:                 # שורה ריקה - מדלגים (לא נחשבת שגויה)
+            continue
+        parts = line.split(",")
+        if len(parts) != 2:
+            bad += 1
+            continue
+        try:
+            good[parts[0]] = int(parts[1])
+        except ValueError:
+            bad += 1
+print(good, "bad lines:", bad)</pre></div><div class="rec"><h3>141. איך קוראים קובץ CSV למילון של רשימות?</h3><pre>open("items.txt", "w").write("101,pen,50,3.5\n102,book,20,12\n")
+store = {}
+for line in open("items.txt"):
+    item_id, name, qty, price = line.strip().split(",")
+    store[int(item_id)] = [name, int(qty), float(price)]
+print(store)</pre></div><div class="rec"><h3>142. איך שומרים מילון לקובץ, שורה לכל מפתח?</h3><pre>store = {101: ["pen", 50, 3.5], 102: ["book", 20, 12.0]}
+with open("store.txt", "w") as f:
+    for key, (name, qty, price) in store.items():
+        f.write(f"{key},{name},{qty},{price}\n")
+print(open("store.txt").read())</pre></div><div class="rec"><h3>143. איך סופרים שורות, מילים ותווים בקובץ?</h3><pre>open("text.txt", "w").write("hello world\nsecond line here\n")
+text = open("text.txt").read()
+print(len(text.splitlines()), len(text.split()), len(text))</pre></div><div class="rec"><h3>144. איך מעתיקים קובץ לקובץ אחר (למשל באותיות גדולות)?</h3><pre>open("a.txt", "w").write("abc\ndef\n")
+with open("a.txt") as src, open("b.txt", "w") as dst:
+    for line in src:
+        dst.write(line.upper())
+print(open("b.txt").read())</pre></div><div class="rec"><h3>145. איך מוצאים את המילה הכי נפוצה בקובץ?</h3><pre>open("t.txt", "w").write("the cat and the hat and the dog\n")
+counts = {}
+for word in open("t.txt").read().lower().split():
+    counts[word] = counts.get(word, 0) + 1
+best = max(counts, key=counts.get)
+print(best, counts[best])</pre></div><div class="rec"><h3>146. איך כותבים דוח ממוין לקובץ?</h3><pre>grades = {"dana": 90, "avi": 85, "eli": 97}
+with open("report.txt", "w") as f:
+    for name, g in sorted(grades.items(), key=lambda kv: kv[1], reverse=True):
+        f.write(f"{name}: {g}\n")
+print(open("report.txt").read())</pre></div><div class="rec"><h3>147. איך מוחקים קובץ בלי לקרוס אם הוא לא קיים?</h3><pre>import os
+if os.path.exists("old.txt"):
+    os.remove("old.txt")
+print("ok")</pre></div><div class="rec"><h3>148. איך מציגים את כל הקבצים בתיקייה (ורק txt)?</h3><pre>import os
+print([f for f in os.listdir(".") if f.endswith(".txt")])</pre></div><div class="rec"><h3>149. איך קוראים קובץ עם עברית בלי שגיאת קידוד?</h3><pre>open("he.txt", "w", encoding="utf-8").write("שלום\n")
+print(open("he.txt", encoding="utf-8").read())</pre></div><div class="rec"><h3>150. איך קוראים קובץ מספרים ומחשבים ממוצע (מדלגים על לא-מספרים)?</h3><pre>open("nums.txt", "w").write("10\n20\nabc\n\n30\n")
+nums = []
+for line in open("nums.txt"):
+    try:
+        nums.append(float(line))
+    except ValueError:
+        pass
+print(nums, sum(nums) / len(nums) if nums else 0)</pre></div><div class="rec"><h3>151. איך משווים שני קבצים (שורות שונות)?</h3><pre>open("a.txt", "w").write("1\n2\n3\n")
+open("b.txt", "w").write("1\n5\n3\n")
+a, b = open("a.txt").read().splitlines(), open("b.txt").read().splitlines()
+print([i + 1 for i, (x, y) in enumerate(zip(a, b)) if x != y])</pre></div><div class="rec"><h3>152. איך ממזגים כמה קבצים לקובץ אחד?</h3><pre>for name, text in [("x.txt", "a\n"), ("y.txt", "b\n")]:
+    open(name, "w").write(text)
+with open("all.txt", "w") as out:
+    for name in ["x.txt", "y.txt", "missing.txt"]:
+        try:
+            out.write(open(name).read())
+        except FileNotFoundError:
+            print("skip", name)
+print(open("all.txt").read())</pre></div><div class="rec"><h3>153. איך מוצאים שורות שמכילות מילה (כמו grep)?</h3><pre>open("t.txt", "w").write("error 1\nok\nerror 2\n")
+print([(i, line.strip()) for i, line in enumerate(open("t.txt"), start=1) if "error" in line])</pre></div><div class="rec"><h3>154. איך כותבים מטריצה לקובץ וקוראים חזרה?</h3><pre>m = [[1, 2], [3, 4]]
+with open("m.txt", "w") as f:
+    for row in m:
+        f.write(" ".join(map(str, row)) + "\n")
+back = [list(map(int, line.split())) for line in open("m.txt")]
+print(back)</pre></div><div class="rec"><h3>155. איך קוראים קובץ עם שני סוגי שורות (למשל P ו-C)?</h3><pre>open("f.txt", "w").write("P,dana,17\nC,room1,30\nX,bad\n")
+people, rooms = [], []
+for line in open("f.txt"):
+    parts = line.strip().split(",")
+    if len(parts) != 3:
+        continue
+    if parts[0] == "P":
+        people.append(parts[1])
+    elif parts[0] == "C":
+        rooms.append(parts[1])
+print(people, rooms)</pre></div><div class="rec"><h3>156. איך מוסיפים שורה לקובץ log עם תאריך ושעה?</h3><pre>import datetime
+with open("log.txt", "a") as f:
+    f.write(f"{datetime.datetime.now():%Y-%m-%d %H:%M} started\n")
+print(open("log.txt").read().strip())</pre></div></section>
+<section id="how15"><h2>איך עושים...? sys.argv</h2><div class="rec"><h3>157. איך מקבלים שמות קבצים כפרמטרים בלי לקרוס?</h3><pre>import sys, os
+
+def main():
+    if len(sys.argv) != 3:
+        print("usage: python prog.py &lt;source&gt; &lt;target&gt;")
+        return
+    source, target = sys.argv[1], sys.argv[2]
+    if not os.path.isfile(source):
+        print("The file", source, "does not exist")
+        return
+    print("working on", source, "-&gt;", target)
+
+main()</pre></div><div class="rec"><h3>158. איך מקבלים מספר כפרמטר בלי לקרוס?</h3><pre>import sys
+try:
+    n = int(sys.argv[1])
+except (IndexError, ValueError):
+    print("usage: python prog.py &lt;number&gt;")
+    n = None
+print(n)</pre></div><div class="rec"><h3>159. איך מקבלים פרמטר אופציונלי עם ברירת מחדל?</h3><pre>import sys
+name = sys.argv[1] if len(sys.argv) &gt; 1 else "default.txt"
+limit = int(sys.argv[2]) if len(sys.argv) &gt; 2 and sys.argv[2].isdigit() else 10
+print(name, limit)</pre></div><div class="rec"><h3>160. איך תכנית argv מלאה: קורא קובץ, פותר, כותב תוצאות?</h3><pre>import sys, os
+
+def solve(line):
+    parts = line.split()
+    if len(parts) != 3 or parts[1] not in ("+", "-", "*", "/"):
+        return None
+    try:
+        a, b = float(parts[0]), float(parts[2])
+    except ValueError:
+        return None
+    if parts[1] == "/" and b == 0:
+        return None
+    return {"+": a + b, "-": a - b, "*": a * b, "/": a / b if b else 0}[parts[1]]
+
+def main(args):
+    if len(args) != 3:
+        print("usage: python calc.py &lt;exercises&gt; &lt;answers&gt;")
+        return
+    if not os.path.isfile(args[1]):
+        print("The file", args[1], "does not exist")
+        return
+    good = bad = 0
+    with open(args[1]) as src, open(args[2], "w") as dst:
+        for line in src:
+            if not line.strip():
+                continue
+            result = solve(line)
+            if result is None:
+                bad += 1
+            else:
+                good += 1
+                dst.write(f"{line.strip()} = {result}\n")
+    print("solved", good, "bad", bad)
+
+open("ex.txt", "w").write("19 + 46\n15 / 0\nabc\n2.5 * 2\n")
+main(["calc.py", "ex.txt", "ans.txt"])      # במבחן: main(sys.argv)
+print(open("ans.txt").read())</pre></div></section>
+<section id="how16"><h2>איך עושים...? תפריט</h2><div class="rec"><h3>161. איך עושים תפריט שלא קורס וחוזר עד יציאה?</h3><pre>items = []
+while True:
+    print("1. add  2. show  0. exit")
+    choice = input("Choose: ").strip()
+    if choice == "1":
+        items.append(input("Item: "))
+    elif choice == "2":
+        print(items)
+    elif choice == "0":
+        print("Bye")
+        break
+    else:
+        print("No such option")</pre></div><div class="rec"><h3>162. איך עושים תפריט עם מילון של פונקציות?</h3><pre>def hello():
+    print("hello")
+
+def bye():
+    print("bye")
+
+actions = {"1": hello, "2": bye}
+choice = input("1 or 2: ")
+if choice in actions:
+    actions[choice]()
+else:
+    print("bad choice")</pre></div></section>
+<section id="how17"><h2>איך עושים...? מחלקות וירושה</h2><div class="rec"><h3>163. איך כותבים מחלקה עם בדיקת ערכים (ValueError)?</h3><pre>class Product:
+    def __init__(self, name, price):
+        if price &lt;= 0:
+            raise ValueError("price must be positive")
+        self.name = name
+        self.price = price
+
+    def __str__(self):
+        return f"{self.name}: {self.price}"
+
+print(Product("pen", 3.5))</pre></div><div class="rec"><h3>164. איך יורשים ומוסיפים תכונה (super)?</h3><pre>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def sound(self):
+        return "..."
+
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+
+    def sound(self):
+        return "Woof"
+
+d = Dog("Rex", "lab")
+print(d.name, d.breed, d.sound(), isinstance(d, Animal))</pre></div><div class="rec"><h3>165. איך הבן מוסיף ל-__str__ של ההורה?</h3><pre>class Book:
+    def __init__(self, title):
+        self.title = title
+
+    def __str__(self):
+        return f"Book {self.title}"
+
+class EBook(Book):
+    def __init__(self, title, size):
+        super().__init__(title)
+        self.size = size
+
+    def __str__(self):
+        return super().__str__() + f" ({self.size} MB)"
+
+print(EBook("Dune", 2.5))</pre></div><div class="rec"><h3>166. איך משווים וממיינים אובייקטים (__lt__, __eq__)?</h3><pre>class Player:
+    def __init__(self, name, score):
+        self.name, self.score = name, score
+
+    def __lt__(self, other):
+        return self.score &lt; other.score
+
+    def __eq__(self, other):
+        return self.name == other.name
+
+    def __repr__(self):
+        return self.name
+
+ps = [Player("a", 5), Player("b", 2)]
+print(sorted(ps), max(ps), Player("a", 1) == ps[0])</pre></div><div class="rec"><h3>167. איך עושים מחלקה שמחזיקה רשימה של אובייקטים (מנהל)?</h3><pre>class Item:
+    def __init__(self, name, qty):
+        self.name, self.qty = name, qty
+
+class Store:
+    def __init__(self):
+        self.items = {}
+
+    def add(self, item):
+        if item.name in self.items:
+            return False
+        self.items[item.name] = item
+        return True
+
+    def __len__(self):
+        return len(self.items)
+
+s = Store()
+print(s.add(Item("pen", 5)), s.add(Item("pen", 1)), len(s))</pre></div><div class="rec"><h3>168. איך סופרים כמה אובייקטים נוצרו (תכונת מחלקה)?</h3><pre>class Car:
+    count = 0
+
+    def __init__(self):
+        Car.count += 1
+
+Car(); Car()
+print(Car.count)</pre></div><div class="rec"><h3>169. איך עושים פעולה חיצונית שמקבלת אובייקטים?</h3><pre>class Student:
+    def __init__(self, name, grades):
+        self.name, self.grades = name, grades
+
+    def average(self):
+        return sum(self.grades) / len(self.grades) if self.grades else 0
+
+def best(students):
+    return max(students, key=lambda s: s.average()) if students else None
+
+print(best([Student("dana", [90, 80]), Student("avi", [100])]).name)</pre></div><div class="rec"><h3>170. איך בודקים מאיזה סוג אובייקט (לטעינת קובץ עם 2 סוגים)?</h3><pre>class A: pass
+class B(A): pass
+
+objs = [A(), B()]
+print([type(o).__name__ for o in objs], [isinstance(o, B) for o in objs])</pre></div><div class="rec"><h3>171. איך עושים חיבור והדפסה לאובייקט (__add__, __str__, __len__)?</h3><pre>class Money:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def __add__(self, other):
+        return Money(self.amount + other.amount)
+
+    def __str__(self):
+        return f"{self.amount}$"
+
+print(Money(5) + Money(7))</pre></div><div class="rec"><h3>172. איך מגינים על תכונה (getter / setter)?</h3><pre>class Account:
+    def __init__(self):
+        self.__balance = 0
+
+    def get_balance(self):
+        return self.__balance
+
+    def deposit(self, x):
+        if x &gt; 0:
+            self.__balance += x
+
+a = Account()
+a.deposit(50)
+a.deposit(-5)
+print(a.get_balance())</pre></div><div class="rec"><h3>173. איך כותבים בנאי חלופי משורת קובץ (classmethod)?</h3><pre>class Student:
+    def __init__(self, name, grade):
+        self.name, self.grade = name, grade
+
+    @classmethod
+    def from_line(cls, line):
+        name, grade = line.strip().split(",")
+        return cls(name, int(grade))
+
+s = Student.from_line("dana,90\n")
+print(s.name, s.grade)</pre></div><div class="rec"><h3>174. איך שומרים רשימת אובייקטים לקובץ וטוענים חזרה?</h3><pre>class Item:
+    def __init__(self, name, price):
+        self.name, self.price = name, price
+
+items = [Item("pen", 3.5), Item("book", 12.0)]
+with open("items.txt", "w") as f:
+    for it in items:
+        f.write(f"{it.name},{it.price}\n")
+loaded = []
+for line in open("items.txt"):
+    name, price = line.strip().split(",")
+    loaded.append(Item(name, float(price)))
+print([(it.name, it.price) for it in loaded])</pre></div><div class="rec"><h3>175. איך עושים ירושה של 3 דורות ופולימורפיזם?</h3><pre>class Shape:
+    def area(self):
+        return 0
+    def __str__(self):
+        return f"{type(self).__name__} area={self.area()}"
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+    def area(self):
+        return self.w * self.h
+
+class Square(Rect):
+    def __init__(self, side):
+        super().__init__(side, side)
+
+for s in [Rect(2, 3), Square(4), Shape()]:
+    print(s)</pre></div><div class="rec"><h3>176. איך עושים @property (תכונה מחושבת)?</h3><pre>class Circle:
+    def __init__(self, r):
+        self.r = r
+
+    @property
+    def area(self):
+        return round(3.14159 * self.r ** 2, 2)
+
+c = Circle(2)
+print(c.area)            # בלי סוגריים</pre></div><div class="rec"><h3>177. איך עושים @staticmethod?</h3><pre>class Validator:
+    @staticmethod
+    def is_grade(g):
+        return 0 &lt;= g &lt;= 100
+
+print(Validator.is_grade(50), Validator.is_grade(150))</pre></div><div class="rec"><h3>178. איך עושים מחלקת מחסנית / תור?</h3><pre>class Stack:
+    def __init__(self):
+        self.items = []
+    def push(self, x):
+        self.items.append(x)
+    def pop(self):
+        return self.items.pop() if self.items else None
+    def is_empty(self):
+        return not self.items
+
+class Queue:
+    def __init__(self):
+        self.items = []
+    def enqueue(self, x):
+        self.items.append(x)
+    def dequeue(self):
+        return self.items.pop(0) if self.items else None
+
+s, q = Stack(), Queue()
+for i in range(3):
+    s.push(i); q.enqueue(i)
+print(s.pop(), q.dequeue(), s.is_empty())</pre></div><div class="rec"><h3>179. איך עושים אובייקט שאפשר לעבור עליו ב-for ולגשת ב-[]?</h3><pre>class Playlist:
+    def __init__(self, songs):
+        self.songs = list(songs)
+    def __len__(self):
+        return len(self.songs)
+    def __getitem__(self, i):
+        return self.songs[i]
+    def __contains__(self, s):
+        return s in self.songs
+
+p = Playlist(["a", "b"])
+print(len(p), p[0], "b" in p, [s.upper() for s in p])</pre></div><div class="rec"><h3>180. איך פעולה פנימית קוראת לפעולה פנימית אחרת?</h3><pre>class Order:
+    def __init__(self, prices):
+        self.prices = prices
+    def subtotal(self):
+        return sum(self.prices)
+    def total(self, vat=0.17):
+        return round(self.subtotal() * (1 + vat), 2)
+
+print(Order([10, 20]).total())</pre></div><div class="rec"><h3>181. איך בודקים בבן אם לקרוא לפעולה של ההורה (super().method())?</h3><pre>class Employee:
+    def __init__(self, name, salary):
+        self.name, self.salary = name, salary
+    def pay(self):
+        return self.salary
+
+class Manager(Employee):
+    def __init__(self, name, salary, bonus):
+        super().__init__(name, salary)
+        self.bonus = bonus
+    def pay(self):
+        return super().pay() + self.bonus
+
+print([e.pay() for e in [Employee("a", 100), Manager("b", 100, 50)]])</pre></div></section>
+<section id="how18"><h2>איך עושים...? מבנה התכנית</h2><div class="rec"><h3>182. איך נראה שלד של תכנית למבחן?</h3><pre>def solve_section_a(data):
+    """סעיף א"""
+    return sorted(data)
+
+def main():
+    data = [3, 1, 2]
+    print("section a:", solve_section_a(data))
+
+if __name__ == "__main__":
+    main()</pre></div><div class="rec"><h3>183. איך בודקים פונקציה ב-main כמו בתרגילי המורה (test)?</h3><pre>def test(got, expected):
+    prefix = " OK " if got == expected else "  X "
+    print("%s got: %s expected: %s" % (prefix, repr(got), repr(expected)))
+
+test(sorted([2, 1]), [1, 2])
+test(len("abc"), 4)</pre></div><div class="rec"><h3>184. איך בודקים כל הפונקציות ב-main כמו בתרגילי Google של המורה?</h3><pre>def donuts(count):
+    return "Number of donuts: " + (str(count) if count &lt; 10 else "many")
+
+def test(got, expected):
+    prefix = " OK " if got == expected else "  X "
+    print("%s got: %s expected: %s" % (prefix, repr(got), repr(expected)))
+
+def main():
+    print("donuts")
+    test(donuts(4), "Number of donuts: 4")
+    test(donuts(23), "Number of donuts: many")
+
+if __name__ == "__main__":
+    main()</pre></div><div class="rec"><h3>185. איך מחלקים שאלה עם סעיפים (א, ב, ג) בקוד?</h3><pre># סעיף א
+def count_words(text):
+    return len(text.split())
+
+# סעיף ב - משתמש בסעיף א
+def longest_line(lines):
+    return max(lines, key=count_words) if lines else None
+
+def main():
+    lines = ["a b", "a b c", "a"]
+    print("א:", count_words(lines[0]))
+    print("ב:", longest_line(lines))
+
+if __name__ == "__main__":
+    main()</pre></div></section>
+<section id="t1"><h2>פונקציות מובנות (built-ins) - הכי חשובות</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">print(a, b, sep=' ', end='\n')</td><td>הדפסה. sep = מה בין הערכים, end = מה בסוף</td><td class="c">print(1, 2, sep='-') -&gt; 1-2</td></tr><tr><td class="c">input(prompt)</td><td>קלט מהמשתמש - תמיד מחרוזת</td><td class="c">int(input('age: '))</td></tr><tr><td class="c">len(x)</td><td>אורך של מחרוזת/רשימה/מילון/set</td><td class="c">len('abc') -&gt; 3</td></tr><tr><td class="c">int(x) / float(x) / str(x) / bool(x)</td><td>המרות. int('3.5') נכשל! int(float('3.5'))</td><td class="c">int('42') -&gt; 42</td></tr><tr><td class="c">list(x) / tuple(x) / set(x) / dict(pairs)</td><td>יצירה / המרה</td><td class="c">list('ab') -&gt; ['a','b']</td></tr><tr><td class="c">range(start, stop, step)</td><td>רצף מספרים, stop לא כולל</td><td class="c">list(range(1,10,3)) -&gt; [1,4,7]</td></tr><tr><td class="c">sum(x) / min(x) / max(x)</td><td>סכום / מינימום / מקסימום. אפשר key=</td><td class="c">max(words, key=len)</td></tr><tr><td class="c">sorted(x, key=..., reverse=True)</td><td>מחזיר רשימה ממוינת חדשה</td><td class="c">sorted([3,1,2]) -&gt; [1,2,3]</td></tr><tr><td class="c">reversed(x)</td><td>איטרטור הפוך</td><td class="c">list(reversed([1,2])) -&gt; [2,1]</td></tr><tr><td class="c">enumerate(x, start=0)</td><td>זוגות (מקום, ערך)</td><td class="c">for i, v in enumerate(lst):</td></tr><tr><td class="c">zip(a, b)</td><td>מצמיד לפי מקום</td><td class="c">list(zip('ab',[1,2])) -&gt; [('a',1),('b',2)]</td></tr><tr><td class="c">map(func, x)</td><td>מפעיל פונקציה על כל איבר (פעם אחת!)</td><td class="c">list(map(int, ['1','2'])) -&gt; [1,2]</td></tr><tr><td class="c">filter(func, x)</td><td>משאיר רק מי שהפונקציה מחזירה עליו True</td><td class="c">list(filter(lambda n: n&gt;2, [1,3])) -&gt; [3]</td></tr><tr><td class="c">lambda args: expr</td><td>פונקציה בשורה אחת</td><td class="c">f = lambda x: x*2</td></tr><tr><td class="c">abs(x) / round(x, n) / pow(a, b) / divmod(a, b)</td><td>ערך מוחלט / עיגול / חזקה / (מנה, שארית)</td><td class="c">divmod(17,5) -&gt; (3,2)</td></tr><tr><td class="c">any(x) / all(x)</td><td>האם לפחות אחד / כולם True</td><td class="c">all(n&gt;0 for n in lst)</td></tr><tr><td class="c">isinstance(obj, Class)</td><td>האם האובייקט מהמחלקה (או יורש ממנה)</td><td class="c">isinstance(5, int) -&gt; True</td></tr><tr><td class="c">type(x)</td><td>הסוג של x</td><td class="c">type(3.0).__name__ -&gt; 'float'</td></tr><tr><td class="c">ord(c) / chr(n)</td><td>תו -&gt; מספר / מספר -&gt; תו</td><td class="c">ord('A') -&gt; 65, chr(97) -&gt; 'a'</td></tr><tr><td class="c">open(path, mode)</td><td>פתיחת קובץ: 'r' קריאה, 'w' כתיבה (מוחק!), 'a' הוספה</td><td class="c">with open('a.txt') as f:</td></tr><tr><td class="c">hasattr / getattr / setattr</td><td>בדיקה / קריאה / שינוי של תכונה לפי שם</td><td class="c">getattr(obj, 'name')</td></tr><tr><td class="c">id(x) / hash(x) / callable(x)</td><td>זהות / hash / האם אפשר לקרוא לו</td><td class="c"></td></tr><tr><td class="c">bin(n) / hex(n) / int(s, base)</td><td>בסיסים</td><td class="c">int('1010', 2) -&gt; 10</td></tr></table></section>
+<section id="t2"><h2>מחרוזות str</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">s[i] / s[-1] / s[a:b] / s[::-1]</td><td>תו / אחרון / חיתוך (b לא כולל) / הפוך</td><td class="c">'hello'[1:3] -&gt; 'el'</td></tr><tr><td class="c">s.upper() / lower() / title() / capitalize() / swapcase()</td><td>אותיות גדולות/קטנות</td><td class="c">'hi'.upper() -&gt; 'HI'</td></tr><tr><td class="c">s.strip() / lstrip() / rstrip()</td><td>מוריד רווחים (או תווים שנותנים) מהקצוות</td><td class="c">'xxhixx'.strip('x') -&gt; 'hi'</td></tr><tr><td class="c">s.split(sep) / s.split()</td><td>מחלק לרשימה. בלי sep = לפי כל רווח</td><td class="c">'a,b'.split(',') -&gt; ['a','b']</td></tr><tr><td class="c">sep.join(list)</td><td>מחבר רשימת מחרוזות</td><td class="c">'-'.join(['a','b']) -&gt; 'a-b'</td></tr><tr><td class="c">s.find(x) / s.rfind(x) / s.index(x)</td><td>מקום ראשון/אחרון. find מחזיר -1, index זורק שגיאה</td><td class="c">'abc'.find('c') -&gt; 2</td></tr><tr><td class="c">s.count(x)</td><td>כמה פעמים מופיע</td><td class="c">'banana'.count('a') -&gt; 3</td></tr><tr><td class="c">s.replace(a, b, n)</td><td>החלפה (n = רק n הראשונות)</td><td class="c">'aaa'.replace('a','b',1) -&gt; 'baa'</td></tr><tr><td class="c">s.startswith(x) / s.endswith(x)</td><td>מתחיל/נגמר ב</td><td class="c">'file.txt'.endswith('.txt')</td></tr><tr><td class="c">s.isdigit() / isalpha() / isalnum() / isspace() / isupper() / islower()</td><td>בדיקות</td><td class="c">'123'.isdigit() -&gt; True</td></tr><tr><td class="c">x in s</td><td>האם מופיע בתוך</td><td class="c">'ell' in 'hello' -&gt; True</td></tr><tr><td class="c">s.center(n) / ljust(n) / rjust(n) / zfill(n)</td><td>ריפוד</td><td class="c">'5'.zfill(3) -&gt; '005'</td></tr><tr><td class="c">f'{x:.2f}' / f'{x:&gt;8}' / f'{n:03d}' / f'{p:.0%}'</td><td>עיצוב: 2 ספרות, יישור, אפסים, אחוז</td><td class="c">f'{3.14159:.2f}' -&gt; '3.14'</td></tr><tr><td class="c">'%s %d %.1f' % (a, b, c)</td><td>עיצוב בסגנון ישן</td><td class="c">'%d%%' % 50 -&gt; '50%'</td></tr><tr><td class="c">s * n / s1 + s2</td><td>שכפול / חיבור</td><td class="c">'ab'*2 -&gt; 'abab'</td></tr></table></section>
+<section id="t3"><h2>רשימות list</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">lst.append(x)</td><td>הוספה לסוף</td><td class="c">[1].append(2) -&gt; [1,2]</td></tr><tr><td class="c">lst.insert(i, x)</td><td>הוספה במקום i</td><td class="c"></td></tr><tr><td class="c">lst.extend(other) / lst + other</td><td>הוספת כמה איברים</td><td class="c"></td></tr><tr><td class="c">lst.remove(x)</td><td>מוחק את ההופעה הראשונה של x (ValueError אם אין)</td><td class="c"></td></tr><tr><td class="c">lst.pop() / lst.pop(i)</td><td>מוציא ומחזיר (אחרון / לפי מקום)</td><td class="c"></td></tr><tr><td class="c">del lst[i] / del lst[a:b]</td><td>מחיקה לפי מקום</td><td class="c"></td></tr><tr><td class="c">lst.index(x) / lst.count(x)</td><td>מקום / כמה פעמים</td><td class="c"></td></tr><tr><td class="c">lst.sort(key=..., reverse=True)</td><td>ממיין את הרשימה עצמה, מחזיר None!</td><td class="c"></td></tr><tr><td class="c">lst.reverse() / lst[::-1]</td><td>הפוך (במקום / העתק)</td><td class="c"></td></tr><tr><td class="c">lst.copy() / lst[:] / list(lst)</td><td>העתקה. lst2 = lst זו אותה רשימה!</td><td class="c"></td></tr><tr><td class="c">lst.clear()</td><td>ריקון</td><td class="c"></td></tr><tr><td class="c">[x*2 for x in lst if x &gt; 0]</td><td>list comprehension</td><td class="c"></td></tr><tr><td class="c">[[0]*3 for _ in range(2)]</td><td>מטריצה נכונה (לא [[0]*3]*2)</td><td class="c"></td></tr><tr><td class="c">[list(c) for c in zip(*m)]</td><td>שחלוף מטריצה</td><td class="c"></td></tr><tr><td class="c">a, *rest = lst</td><td>פירוק</td><td class="c">a=1, rest=[2,3]</td></tr></table></section>
+<section id="t4"><h2>מילונים dict</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">d[key] / d[key] = v</td><td>קריאה (KeyError אם אין) / הוספה-עדכון</td><td class="c"></td></tr><tr><td class="c">d.get(key, default)</td><td>קריאה בלי שגיאה</td><td class="c">d.get('x', 0)</td></tr><tr><td class="c">key in d</td><td>האם המפתח קיים</td><td class="c"></td></tr><tr><td class="c">d.keys() / d.values() / d.items()</td><td>מפתחות / ערכים / זוגות</td><td class="c">for k, v in d.items():</td></tr><tr><td class="c">d.pop(key) / del d[key]</td><td>מחיקה</td><td class="c"></td></tr><tr><td class="c">d.update(other)</td><td>מיזוג</td><td class="c"></td></tr><tr><td class="c">d.setdefault(k, []).append(x)</td><td>מילון של רשימות</td><td class="c"></td></tr><tr><td class="c">d[w] = d.get(w, 0) + 1</td><td>מילון ספירה</td><td class="c"></td></tr><tr><td class="c">{k: v for k, v in d.items() if v &gt; 1}</td><td>dict comprehension</td><td class="c"></td></tr><tr><td class="c">sorted(d.items(), key=lambda kv: kv[1], reverse=True)</td><td>מיון לפי ערך</td><td class="c"></td></tr><tr><td class="c">max(d, key=d.get)</td><td>המפתח עם הערך הגבוה</td><td class="c"></td></tr><tr><td class="c">dict(zip(keys, values))</td><td>בניה משתי רשימות</td><td class="c"></td></tr><tr><td class="c">{v: k for k, v in d.items()}</td><td>היפוך מילון</td><td class="c"></td></tr></table></section>
+<section id="t5"><h2>set ו-tuple</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">set() / {1, 2}</td><td>set ריק / set. ({} זה מילון!)</td><td class="c"></td></tr><tr><td class="c">s.add(x) / s.remove(x) / s.discard(x)</td><td>הוספה / מחיקה (remove זורק שגיאה, discard לא)</td><td class="c"></td></tr><tr><td class="c">a | b / a &amp; b / a - b / a ^ b</td><td>איחוד / חיתוך / הפרש / הפרש סימטרי</td><td class="c"></td></tr><tr><td class="c">a.union(b) / intersection / difference / symmetric_difference</td><td>אותו דבר בשמות</td><td class="c"></td></tr><tr><td class="c">a &lt;= b / a.issubset(b) / a.issuperset(b) / a.isdisjoint(b)</td><td>תת קבוצה / על קבוצה / זרות</td><td class="c"></td></tr><tr><td class="c">list(dict.fromkeys(lst))</td><td>הסרת כפולים ושמירה על הסדר</td><td class="c"></td></tr><tr><td class="c">t = (1, 2) / (5,)</td><td>tuple / tuple של איבר אחד</td><td class="c"></td></tr><tr><td class="c">a, b = b, a</td><td>החלפת ערכים</td><td class="c"></td></tr><tr><td class="c">return x, y</td><td>פונקציה שמחזירה כמה ערכים (tuple)</td><td class="c"></td></tr><tr><td class="c">t.count(x) / t.index(x)</td><td>המתודות היחידות של tuple</td><td class="c"></td></tr></table></section>
+<section id="t6"><h2>קבצים, os ו-sys.argv</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">with open(p) as f: for line in f:</td><td>קריאה שורה שורה (line מסתיים ב-\n)</td><td class="c"></td></tr><tr><td class="c">f.read() / f.readline() / f.readlines()</td><td>הכל / שורה אחת / רשימת שורות</td><td class="c"></td></tr><tr><td class="c">with open(p, 'w') as f: f.write(text + '\n')</td><td>כתיבה (מוחק את הקיים)</td><td class="c"></td></tr><tr><td class="c">open(p, 'a')</td><td>הוספה לסוף הקובץ</td><td class="c"></td></tr><tr><td class="c">line.strip().split(',')</td><td>פירוק שורה של CSV</td><td class="c"></td></tr><tr><td class="c">if not line.strip(): continue</td><td>דילוג על שורה ריקה</td><td class="c"></td></tr><tr><td class="c">try: ... except FileNotFoundError:</td><td>קובץ לא קיים</td><td class="c"></td></tr><tr><td class="c">os.path.isfile(p) / os.path.exists(p)</td><td>בדיקת קיום</td><td class="c"></td></tr><tr><td class="c">os.remove(p) / os.listdir(d) / os.path.join(a, b)</td><td>מחיקה / רשימת קבצים / חיבור נתיב</td><td class="c"></td></tr><tr><td class="c">os.path.basename(p) / os.path.splitext(p) / os.path.getsize(p)</td><td>שם / סיומת / גודל</td><td class="c"></td></tr><tr><td class="c">import sys; sys.argv</td><td>פרמטרים: argv[0] = התכנית, argv[1:] = הפרמטרים</td><td class="c">python q.py a.txt b.txt</td></tr><tr><td class="c">if len(sys.argv) != 3: print('usage...'); return</td><td>בדיקה לפני שימוש</td><td class="c"></td></tr><tr><td class="c">PyCharm: Run &gt; Edit Configurations &gt; Script parameters</td><td>איך נותנים פרמטרים ב-PyCharm</td><td class="c"></td></tr></table></section>
+<section id="t7"><h2>שגיאות</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">try: ... except ValueError as e: ... else: ... finally: ...</td><td>else רץ אם לא הייתה שגיאה, finally תמיד</td><td class="c"></td></tr><tr><td class="c">except (ValueError, TypeError):</td><td>כמה סוגים</td><td class="c"></td></tr><tr><td class="c">raise ValueError('message')</td><td>זריקת שגיאה בעצמך</td><td class="c"></td></tr><tr><td class="c">ValueError</td><td>המרה לא תקינה: int('abc')</td><td class="c"></td></tr><tr><td class="c">TypeError</td><td>פעולה על סוג לא נכון: 'a' + 1</td><td class="c"></td></tr><tr><td class="c">IndexError / KeyError</td><td>מקום לא קיים ברשימה / מפתח לא קיים במילון</td><td class="c"></td></tr><tr><td class="c">ZeroDivisionError / FileNotFoundError / AttributeError / NameError</td><td>חילוק ב-0 / קובץ / תכונה / שם לא מוגדר</td><td class="c"></td></tr></table></section>
+<section id="t8"><h2>מחלקות, ירושה ופונקציות קסם</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">class A: def __init__(self, x): self.x = x</td><td>בנאי ותכונות</td><td class="c"></td></tr><tr><td class="c">class B(A): def __init__(self, x, y): super().__init__(x); self.y = y</td><td>ירושה: קודם super</td><td class="c"></td></tr><tr><td class="c">def method(self): ... (בשם זהה בבן)</td><td>דריסה override</td><td class="c"></td></tr><tr><td class="c">super().method()</td><td>קריאה לפעולה של ההורה</td><td class="c"></td></tr><tr><td class="c">count = 0 (בתוך המחלקה, לא ב-__init__)</td><td>תכונת מחלקה משותפת</td><td class="c">A.count += 1</td></tr><tr><td class="c">@staticmethod / @classmethod</td><td>פעולה בלי self / פעולה שמקבלת cls</td><td class="c"></td></tr><tr><td class="c">self.__x</td><td>תכונה 'פרטית'</td><td class="c"></td></tr><tr><td class="c">__str__(self) -&gt; str</td><td>print(obj) / str(obj) - חייב return</td><td class="c"></td></tr><tr><td class="c">__repr__</td><td>איך נראה בתוך רשימה</td><td class="c"></td></tr><tr><td class="c">__eq__ / __lt__ / __le__ / __gt__ / __ge__ / __ne__</td><td>== &lt; &lt;= &gt; &gt;= != (sorted/max משתמשים ב-__lt__)</td><td class="c"></td></tr><tr><td class="c">__add__ / __sub__ / __mul__ / __truediv__</td><td>+ - * /</td><td class="c"></td></tr><tr><td class="c">__len__ / __getitem__ / __contains__ / __iter__</td><td>len(obj) / obj[i] / x in obj / for x in obj</td><td class="c"></td></tr><tr><td class="c">__call__ / __hash__ / __bool__</td><td>obj() / set ומפתח מילון / if obj</td><td class="c"></td></tr><tr><td class="c">max(objects, key=lambda o: o.score)</td><td>פעולה חיצונית על רשימת אובייקטים</td><td class="c"></td></tr></table></section>
+<section id="t9"><h2>math ו-random</h2><table><tr><th>קוד</th><th>מה זה עושה</th><th>דוגמה</th></tr><tr><td class="c">import math</td><td>math.sqrt, math.pi, math.floor, math.ceil, math.pow, math.gcd, math.factorial</td><td class="c"></td></tr><tr><td class="c">import random</td><td>random.randint(a, b), random.choice(lst), random.shuffle(lst), random.random()</td><td class="c"></td></tr><tr><td class="c">from functools import reduce</td><td>reduce(lambda a, b: a*b, lst) - מצמצם לערך אחד</td><td class="c"></td></tr><tr><td class="c">7 / 2 = 3.5, 7 // 2 = 3, 7 % 2 = 1, 2 ** 3 = 8</td><td>חילוק / שלם / שארית / חזקה</td><td class="c"></td></tr><tr><td class="c">n % 10 / n // 10</td><td>ספרה אחרונה / מחיקת ספרה אחרונה</td><td class="c"></td></tr></table></section>
+<section id="tips"><h2>טעויות נפוצות - לבדוק לפני הגשה</h2><ul><li>תמיד: if __name__ == '__main__': main()  בסוף הקובץ</li><li>input מחזיר מחרוזת. המרה בתוך try/except ValueError, ולשאול שוב</li><li>ממוצע = sum / len עם / (לא //). לבדוק שהרשימה לא ריקה</li><li>sort() מחזיר None. sorted() מחזיר רשימה</li><li>map ו-filter נגמרים אחרי שימוש אחד. list(...) אם צריך שוב</li><li>ירושה: super().__init__(...) בתחילת __init__ של הבן</li><li>__str__ מחזיר (return) מחרוזת, לא מדפיס</li><li>'w' מוחק את הקובץ. להוספה 'a'</li><li>שורה מקובץ: line.strip(). שורה ריקה: continue</li><li>להעתיק את פורמט הפלט מהשאלה בדיוק (רווחים, נקודתיים, סוגריים)</li><li>"אסור לקרוס" = try/except סביב כל המרה, בדיקת קובץ, בדיקת len(sys.argv)</li></ul></section>
+<section id="code1"><h2>קוד מלא: 01 הדפסה ועיצוב</h2><pre>def demo_print():
+    title("01 print / format")
+    name, age, avg = "Dana", 17, 87.456
+    print("Hello", name)                      # -&gt; Hello Dana  (פסיק = רווח)
+    print("a", "b", "c", sep="-")             # -&gt; a-b-c
+    print("no new line", end=" | ")           # end= במקום ירידת שורה
+    print("same line")                        # -&gt; no new line | same line
+    print(f"{name} is {age} years old")       # f-string
+    print(f"avg = {avg:.2f}")                 # -&gt; avg = 87.46   (2 ספרות אחרי הנקודה)
+    print(f"[{name:&gt;8}]")                     # -&gt; [    Dana]  (יישור לימין ברוחב 8)
+    print(f"[{name:&lt;8}]")                     # -&gt; [Dana    ]  (יישור לשמאל)
+    print(f"[{name:^8}]")                     # -&gt; [  Dana  ]  (מרכז)
+    print(f"{7:03d}")                         # -&gt; 007  (אפסים מובילים)
+    print(f"{1234567:,}")                     # -&gt; 1,234,567
+    print(f"{0.25:.0%}")                      # -&gt; 25%
+    print("%s is %d, avg %.1f" % (name, age, avg))   # עיצוב ישן (כמו בתרגילי Google)
+    print("{} and {}".format("x", "y"))       # -&gt; x and y
+    print("line1\nline2\ttab")                # \n שורה חדשה, \t טאב
+    print(repr("text"))                       # -&gt; 'text'  (עם גרשיים, כמו ב-test של המורה)
+    print("-" * 20)                           # -&gt; --------------------</pre></section>
+<section id="code2"><h2>קוד מלא: 02 קלט (input) - תמיד מחזיר מחרוזת!</h2><pre>def read_int(prompt, low=None, high=None):
+    """קולט מספר שלם, ושואל שוב עד שמתקבל מספר תקין (בטווח אם נתון)."""
+    while True:
+        text = input(prompt)
+        try:
+            number = int(text)
+        except ValueError:
+            print("Not a whole number, try again")
+            continue
+        if (low is not None and number &lt; low) or (high is not None and number &gt; high):
+            print("Out of range, try again")
+            continue
+        return number
+
+
+def read_float(prompt):
+    """קולט מספר עשרוני, שואל שוב עד שתקין."""
+    while True:
+        try:
+            return float(input(prompt))
+        except ValueError:
+            print("Not a number, try again")
+
+
+def demo_input_examples():
+    title("02 input (examples only - not run here)")
+    print('name = input("Enter name: ")                 # string')
+    print('age = int(input("Enter age: "))              # whole number')
+    print('price = float(input("Enter price: "))        # decimal number')
+    print('a, b = input("Two numbers: ").split()         # "3 4" -&gt; "3", "4"')
+    print('nums = list(map(int, input().split()))       # "1 2 3" -&gt; [1, 2, 3]')
+    print('while True: ... if text == "stop": break      # read until stop')
+    print("read_int(prompt, low, high) / read_float(prompt) - defined above, ask again on bad input")</pre></section>
+<section id="code3"><h2>קוד מלא: 03 מספרים וחשבון</h2><pre>def is_prime(n):
+    """האם n ראשוני."""
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+
+def sum_of_digits(n):
+    """סכום ספרות (כמו בתרגיל 'שיעור ספרות')."""
+    return sum(int(d) for d in str(abs(n)))
+
+
+def sum_of_digits_math(n):
+    """סכום ספרות בלי מחרוזות: % 10 נותן ספרה אחרונה, // 10 מוחק אותה."""
+    n, total = abs(n), 0
+    while n &gt; 0:
+        total += n % 10
+        n //= 10
+    return total
+
+
+def reverse_number(n):
+    return int(str(n)[::-1])
+
+
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+
+
+def fibonacci(count):
+    """רשימה של count מספרי פיבונאצ'י הראשונים."""
+    result, a, b = [], 0, 1
+    for _ in range(count):
+        result.append(a)
+        a, b = b, a + b
+    return result
+
+
+def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+
+def is_perfect(n):
+    return n &gt; 1 and sum(divisors(n)) - n == n
+
+
+def demo_numbers():
+    title("03 numbers")
+    print(7 / 2, 7 // 2, 7 % 2, 2 ** 10, -7 // 2)   # -&gt; 3.5 3 1 1024 -4
+    print(divmod(17, 5))                     # -&gt; (3, 2)  מנה ושארית
+    print(abs(-5), round(3.14159, 2), round(2.5), round(3.5))   # -&gt; 5 3.14 2 4 (עיגול בנקאי!)
+    print(int("42") + 1, float("2.5") * 2, str(10) + "0")       # -&gt; 43 5.0 100
+    print(int(3.99), math.floor(-2.5), math.ceil(2.1))          # -&gt; 3 -3 3
+    print(math.sqrt(16), math.pi, math.pow(2, 3))               # -&gt; 4.0 3.14159... 8.0
+    print(max(3, 9, 1), min([4, 2, 8]), sum([1, 2, 3]))         # -&gt; 9 2 6
+    print(bin(10), hex(255), int("1010", 2), int("ff", 16))     # -&gt; 0b1010 0xff 10 255
+    print(is_prime(17), is_prime(15))        # -&gt; True False
+    print(sum_of_digits(104), sum_of_digits_math(1234))         # -&gt; 5 10
+    print(reverse_number(1234), gcd(12, 18), factorial(5))      # -&gt; 4321 6 120
+    print(fibonacci(8), divisors(12), is_perfect(28))           # -&gt; [0,1,1,2,3,5,8,13] [1,2,3,4,6,12] True
+    print("12".isdigit(), "-3".lstrip("-").isdigit(), "2.5".replace(".", "", 1).isdigit())  # בדיקת מספר
+    random.seed(1)
+    print(random.randint(1, 6), random.choice(["a", "b"]), random.random() &lt; 1)  # אקראיות
+    print(10 / 4, 10 // 4, float(10 // 4))   # -&gt; 2.5 2 2.0   חילוק רגיל / שלם</pre></section>
+<section id="code4"><h2>קוד מלא: 04 מחרוזות - immutable (אי אפשר לשנות תו, יוצרים מחרוזת חדשה)</h2><pre>def count_vowels(text):
+    return sum(1 for ch in text.lower() if ch in "aeiou")
+
+
+def is_palindrome(text):
+    clean = "".join(ch.lower() for ch in text if ch.isalnum())
+    return clean == clean[::-1]
+
+
+def caesar(text, shift):
+    """הצפנת קיסר: כל אות זזה shift מקומות (שומר אותיות גדולות/קטנות, שאר התווים בלי שינוי)."""
+    result = ""
+    for ch in text:
+        if ch.islower():
+            result += chr((ord(ch) - ord("a") + shift) % 26 + ord("a"))
+        elif ch.isupper():
+            result += chr((ord(ch) - ord("A") + shift) % 26 + ord("A"))
+        else:
+            result += ch
+    return result
+
+
+def donuts(count):                      # Google String1 A
+    return "Number of donuts: " + (str(count) if count &lt; 10 else "many")
+
+
+def both_ends(s):                       # Google String1 B
+    return s[:2] + s[-2:] if len(s) &gt;= 2 else ""
+
+
+def fix_start(s):                       # Google String1 C
+    return s[0] + s[1:].replace(s[0], "*")
+
+
+def mix_up(a, b):                       # Google String1 D
+    return b[:2] + a[2:] + " " + a[:2] + b[2:]
+
+
+def verbing(s):                         # Google String2 D
+    if len(s) &lt; 3:
+        return s
+    return s + ("ly" if s.endswith("ing") else "ing")
+
+
+def not_bad(s):                         # Google String2 E
+    n, b = s.find("not"), s.find("bad")
+    if n != -1 and b != -1 and b &gt; n:
+        return s[:n] + "good" + s[b + 3:]
+    return s
+
+
+def front_back(a, b):                   # Google String2 F
+    ha, hb = (len(a) + 1) // 2, (len(b) + 1) // 2
+    return a[:ha] + b[:hb] + a[ha:] + b[hb:]
+
+
+def compress(text):
+    """aaabcc -&gt; a3b1c2"""
+    if not text:
+        return ""
+    result, count = "", 1
+    for i in range(1, len(text)):
+        if text[i] == text[i - 1]:
+            count += 1
+        else:
+            result += text[i - 1] + str(count)
+            count = 1
+    return result + text[-1] + str(count)
+
+
+def demo_strings():
+    title("04 strings")
+    s = "Hello World"
+    print(len(s), s[0], s[-1], s[0:5], s[6:], s[:-1], s[::-1], s[::2])
+    # -&gt; 11 H d Hello World Hello Worl dlroW olleH HloWrd
+    print(s.upper(), s.lower(), s.title(), s.swapcase(), "abc".capitalize())
+    print(s.find("o"), s.rfind("o"), s.find("z"), s.index("W"), s.count("l"))   # -&gt; 4 7 -1 6 3
+    print(s.replace("l", "L"), s.replace("l", "L", 1))     # כל ההופעות / רק הראשונה
+    print(s.startswith("He"), s.endswith("ld"), "lo W" in s, "x" not in s)
+    print("  pad  ".strip() + "|", "xxhixx".strip("x"), "  a".lstrip(), "b  ".rstrip() + "|")
+    print("a,b,,c".split(","), "one  two\tthree".split(), "k=v".split("=", 1))
+    print("-".join(["2026", "12", "14"]), "".join(reversed("abc")))           # -&gt; 2026-12-14 cba
+    print("abc".isalpha(), "123".isdigit(), "ab1".isalnum(), " ".isspace(), "A".isupper(), "a".islower())
+    print(ord("A"), chr(97), "ab" * 3, "a" &lt; "b", "Z" &lt; "a")   # -&gt; 65 a ababab True True
+    print("5".zfill(3), "hi".center(6, "*"), "hi".ljust(5, ".") + "|", "hi".rjust(5) + "|")
+    for i, ch in enumerate("abc"):
+        print(i, ch, end="; ")              # -&gt; 0 a; 1 b; 2 c;
+    print()
+    print(count_vowels("Programming"), is_palindrome("A man, a plan, a canal: Panama"))   # -&gt; 3 True
+    print(caesar("Hello, World!", 3), caesar(caesar("abc", 5), -5))    # -&gt; Khoor, Zruog! abc
+    print(donuts(5), donuts(23), both_ends("spring"), fix_start("babble"), mix_up("mix", "pod"))
+    print(verbing("hail"), verbing("swiming"), not_bad("This dinner is not that bad!"), front_back("abcde", "xyz"))
+    print(compress("aaabccdddd"))           # -&gt; a3b1c2d4
+    words = "the cat and the hat".split()
+    print(max(words, key=len), sorted(words, key=len), sorted(set(words)))
+    print(" ".join(w[::-1] for w in words), " ".join(w.capitalize() for w in words))</pre></section>
+<section id="code5"><h2>קוד מלא: 05 רשימות - mutable</h2><pre>def match_ends(words):                  # Google List1 A
+    return sum(1 for w in words if len(w) &gt;= 2 and w[0] == w[-1])
+
+
+def front_x(words):                     # Google List1 B
+    return sorted(w for w in words if w.startswith("x")) + sorted(w for w in words if not w.startswith("x"))
+
+
+def sort_last(tuples):                  # Google List1 C
+    return sorted(tuples, key=lambda t: t[-1])
+
+
+def remove_adjacent(nums):              # Google List2 D
+    result = []
+    for n in nums:
+        if not result or result[-1] != n:
+            result.append(n)
+    return result
+
+
+def linear_merge(a, b):                 # Google List2 E - מיזוג שתי רשימות ממוינות
+    result, i, j = [], 0, 0
+    while i &lt; len(a) and j &lt; len(b):
+        if a[i] &lt;= b[j]:
+            result.append(a[i])
+            i += 1
+        else:
+            result.append(b[j])
+            j += 1
+    return result + a[i:] + b[j:]
+
+
+def bubble_sort(items):
+    items = list(items)
+    for i in range(len(items)):
+        for j in range(len(items) - 1 - i):
+            if items[j] &gt; items[j + 1]:
+                items[j], items[j + 1] = items[j + 1], items[j]
+    return items
+
+
+def second_largest(nums):
+    unique = sorted(set(nums))
+    return unique[-2] if len(unique) &gt;= 2 else None
+
+
+def flatten(matrix):
+    return [x for row in matrix for x in row]
+
+
+def chunks(items, size):
+    return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+def demo_lists():
+    title("05 lists")
+    nums = [5, 3, 8, 1, 9, 3]
+    print(len(nums), nums[0], nums[-1], nums[1:4], nums[::-1], nums.count(3), nums.index(8))
+    nums.append(7)                          # הוספה לסוף
+    nums.insert(0, 100)                     # הוספה במקום 0
+    nums.extend([20, 30])                   # הוספת כמה
+    print(nums)
+    nums.remove(3)                          # מוחק את ה-3 הראשון (ValueError אם אין)
+    last = nums.pop()                       # מוציא את האחרון ומחזיר אותו
+    first = nums.pop(0)                     # מוציא לפי מקום
+    del nums[0]                             # מחיקה לפי מקום
+    print(nums, last, first)
+    print(sorted(nums), sorted(nums, reverse=True), nums)   # sorted מחזיר חדשה
+    nums.sort()                             # sort משנה את הרשימה עצמה ומחזיר None!
+    nums.reverse()
+    print(nums, max(nums), min(nums), sum(nums), sum(nums) / len(nums))
+    copy1, copy2 = nums[:], list(nums)      # העתקה (לא אותה רשימה)
+    alias = nums                            # אותה רשימה בדיוק!
+    alias.append(0)
+    print(len(nums), len(copy1), 5 in nums, [1, 2] + [3], [0] * 4)
+    matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+    print(matrix[1][2], [row[0] for row in matrix], [list(c) for c in zip(*matrix)])  # -&gt; 6 [1,4,7] שחלוף
+    print([matrix[i][i] for i in range(3)], sum(sum(r) for r in matrix), flatten(matrix))
+    grid = [[0] * 3 for _ in range(2)]      # נכון! ([[0]*3]*2 = אותה שורה פעמיים)
+    grid[0][0] = 1
+    print(grid)
+    print(match_ends(["aba", "xyz", "aa", "x", "bbb"]), front_x(["mix", "xyz", "apple", "xanadu", "aardvark"]))
+    print(sort_last([(1, 7), (1, 3), (3, 4, 5), (2, 2)]), remove_adjacent([1, 2, 2, 3, 3, 3]))
+    print(linear_merge(["aa", "xx", "zz"], ["bb", "cc"]), bubble_sort([4, 2, 9, 1]))
+    print(second_largest([4, 9, 9, 7]), chunks([1, 2, 3, 4, 5], 2))
+    print(list(range(5)), list(range(2, 10, 3)), list(range(5, 0, -1)))
+    a, *rest = [1, 2, 3, 4]                 # פירוק
+    print(a, rest)</pre></section>
+<section id="code6"><h2>קוד מלא: 06 tuple - כמו רשימה אבל אי אפשר לשנות</h2><pre>def min_max_avg(nums):
+    """פונקציה שמחזירה כמה ערכים = מחזירה tuple."""
+    return min(nums), max(nums), sum(nums) / len(nums)
+
+
+def demo_tuples():
+    title("06 tuples")
+    t = (3, "a", 4.5)
+    single = (5,)                           # tuple עם איבר אחד צריך פסיק
+    print(t[0], t[-1], len(t), t + (1,), t * 2, single, type(single).__name__)
+    x, y, z = t                             # פירוק
+    print(x, y, z)
+    low, high, avg = min_max_avg([4, 8, 6])
+    print(low, high, avg)                   # -&gt; 4 8 6.0
+    a, b = 1, 2
+    a, b = b, a                             # החלפה
+    print(a, b)
+    points = [(1, 5), (3, 2), (2, 8)]
+    print(sorted(points), sorted(points, key=lambda p: p[1]), max(points, key=lambda p: p[1]))
+    print((1, 2) &lt; (1, 3), (2, 0) &gt; (1, 9), t.count(3), t.index("a"))   # השוואה לפי איבר ראשון ואז שני
+    print(tuple([1, 2]), list((1, 2)))
+    students = [("dana", 90), ("avi", 85)]
+    for name, grade in students:            # פירוק בלולאה
+        print(name, grade, end="; ")
+    print()</pre></section>
+<section id="code7"><h2>קוד מלא: 07 set - בלי כפילויות, בלי סדר</h2><pre>def demo_sets():
+    title("07 sets")
+    a, b = {1, 2, 3, 4}, {3, 4, 5}
+    empty = set()                           # {} זה מילון ריק, לא set!
+    print(a | b, a &amp; b, a - b, b - a, a ^ b)    # איחוד, חיתוך, הפרש, הפרש סימטרי
+    print(a.union(b), a.intersection(b), a.difference(b), a.symmetric_difference(b))
+    print({1, 2} &lt;= a, a.issubset({1, 2, 3, 4, 5}), a.issuperset({1}), a.isdisjoint({9}))
+    a.add(10)
+    a.discard(99)                           # discard לא נכשל אם אין; remove כן (KeyError)
+    a.remove(1)
+    print(a, len(a), 3 in a, empty)
+    print(set("hello"), len(set([1, 1, 2, 2, 3])), sorted({"b", "a", "c"}))
+    words = "to be or not to be".split()
+    print(sorted(set(words)), [w for w in words if words.count(w) &gt; 1])
+    seen, dups = set(), set()
+    for w in words:                         # מציאת כפולים
+        (dups if w in seen else seen).add(w)
+    print(sorted(dups))
+    print(list(dict.fromkeys([3, 1, 3, 2, 1])))   # הסרת כפולים ושמירה על הסדר -&gt; [3, 1, 2]</pre></section>
+<section id="code8"><h2>קוד מלא: 08 מילונים - key: value</h2><pre>def word_count(text):
+    """מילון ספירה: {מילה: כמה פעמים}."""
+    counts = {}
+    for word in text.lower().split():
+        word = word.strip(".,!?;:")
+        if word:
+            counts[word] = counts.get(word, 0) + 1
+    return counts
+
+
+def group_by_first_letter(words):
+    """מילון של רשימות: {אות: [מילים]}."""
+    groups = {}
+    for w in words:
+        groups.setdefault(w[0], []).append(w)
+    return groups
+
+
+def invert(d):
+    """{a: 1, b: 2} -&gt; {1: a, 2: b}"""
+    return {v: k for k, v in d.items()}
+
+
+def averages(grades):
+    """{name: [grades]} -&gt; {name: average}"""
+    return {name: sum(g) / len(g) for name, g in grades.items() if g}
+
+
+def demo_dicts():
+    title("08 dicts")
+    d = {"dana": 90, "avi": 85}
+    d["moshe"] = 70                         # הוספה / עדכון
+    print(d["dana"], d.get("nobody"), d.get("nobody", 0), "avi" in d, len(d))
+    print(list(d.keys()), list(d.values()), list(d.items()))
+    for key, value in d.items():
+        print(key, "-&gt;", value, end="; ")
+    print()
+    removed = d.pop("moshe")                # מחיקה + מחזיר ערך
+    del d["avi"]
+    print(d, removed)
+    d.update({"x": 1, "dana": 95})
+    print(d, dict(zip(["a", "b"], [1, 2])), dict([("k", "v")]))
+    print(word_count("The cat and the hat. The end!"))
+    grades = {"dana": [90, 80], "avi": [70, 100], "eli": [60]}
+    print(averages(grades))
+    best = max(grades, key=lambda n: sum(grades[n]) / len(grades[n]))   # המפתח עם הממוצע הגבוה
+    print(best, sorted(grades), sorted(grades.items(), key=lambda kv: len(kv[1]), reverse=True))
+    counts = word_count("a b a c b a")
+    print(sorted(counts.items(), key=lambda kv: (-kv[1], kv[0])))   # לפי כמות יורד, ואז לפי א"ב
+    print(max(counts, key=counts.get), group_by_first_letter(["apple", "avocado", "banana"]))
+    print(invert({"a": 1, "b": 2}), {k: v for k, v in counts.items() if v &gt; 1})
+    library = {101: ["Dune", "Herbert", 1965, True]}   # מילון שהערך שלו רשימה (תרגיל הספרייה)
+    library[101][3] = False
+    print(library, library[101][0])
+    nested = {"dana": {"math": 90, "eng": 80}}
+    print(nested["dana"]["math"], sum(nested["dana"].values()))</pre></section>
+<section id="code9"><h2>קוד מלא: 09 תנאים</h2><pre>def grade_letter(score):
+    if score &gt;= 90:
+        return "A"
+    elif score &gt;= 80:
+        return "B"
+    elif score &gt;= 70:
+        return "C"
+    else:
+        return "F"
+
+
+def leap_year(y):
+    return y % 4 == 0 and (y % 100 != 0 or y % 400 == 0)
+
+
+def demo_conditions():
+    title("09 conditions")
+    x = 15
+    if x &gt; 10 and x % 5 == 0:
+        print("big and divides by 5")
+    if not x &lt; 0 or x == 3:
+        print("not negative")
+    print(10 &lt; x &lt; 20, x != 15, x == 15)    # השוואה משורשרת
+    print("even" if x % 2 == 0 else "odd")  # תנאי בשורה אחת
+    print(grade_letter(85), leap_year(2024), leap_year(1900), leap_year(2000))
+    print(bool(0), bool(""), bool([]), bool(None), bool("a"), bool([0]))   # ריק = False
+    items = []
+    if not items:
+        print("empty list")
+    value = None
+    if value is None:
+        print("value is None")
+    print(any(n &gt; 5 for n in [1, 7]), all(n &gt; 0 for n in [1, 7]))</pre></section>
+<section id="code10"><h2>קוד מלא: 10 לולאות (כולל מקוננות)</h2><pre>def multiplication_table(n):
+    for i in range(1, n + 1):
+        print(" ".join(f"{i * j:3d}" for j in range(1, n + 1)))
+
+
+def triangle(n):
+    for i in range(1, n + 1):
+        print("*" * i)
+
+
+def pyramid(n):
+    for i in range(1, n + 1):
+        print(" " * (n - i) + "*" * (2 * i - 1))
+
+
+def demo_loops():
+    title("10 loops")
+    for i in range(3):
+        print(i, end=" ")                   # -&gt; 0 1 2
+    print()
+    for i in range(10, 0, -3):
+        print(i, end=" ")                   # -&gt; 10 7 4 1
+    print()
+    count = 0
+    while count &lt; 3:
+        count += 1
+    print("count", count)
+    for n in range(2, 20):
+        if n % 7 == 0:
+            print("first divides by 7:", n)
+            break                           # יציאה מהלולאה
+    for n in range(6):
+        if n % 2 == 0:
+            continue                        # דילוג לסיבוב הבא
+        print(n, end=" ")
+    print()
+    for n in [4, 6, 8]:
+        if n % 2:
+            break
+    else:                                   # else של לולאה: רץ רק אם לא היה break
+        print("all even")
+    for i, (name, g) in enumerate([("a", 1), ("b", 2)], start=1):
+        print(i, name, g, end="; ")
+    print()
+    multiplication_table(4)
+    triangle(3)
+    pyramid(3)
+    pairs = [(i, j) for i in range(3) for j in range(3) if i &lt; j]   # לולאה מקוננת
+    print(pairs)
+    total = 0
+    for row in [[1, 2], [3, 4]]:
+        for x in row:
+            total += x
+    print("total", total)</pre></section>
+<section id="code11"><h2>קוד מלא: 11 פונקציות</h2><pre>def greet(name, greeting="Hello"):      # פרמטר עם ערך ברירת מחדל
+    return f"{greeting}, {name}!"
+
+
+def total(*numbers):                    # כמה פרמטרים שרוצים -&gt; tuple
+    return sum(numbers)
+
+
+def describe(**info):                   # פרמטרים עם שם -&gt; מילון
+    return ", ".join(f"{k}={v}" for k, v in info.items())
+
+
+def add_item(item, items=None):         # לא לשים [] כברירת מחדל!
+    if items is None:
+        items = []
+    items.append(item)
+    return items
+
+
+def power_of_two(n):                    # רקורסיה
+    if n == 0:
+        return 1
+    return 2 * power_of_two(n - 1)
+
+
+COUNTER = 0
+
+
+def increase():                         # שינוי משתנה גלובלי
+    global COUNTER
+    COUNTER += 1
+
+
+def demo_functions():
+    title("11 functions")
+    print(greet("Dana"), greet("Avi", "Hi"), greet(greeting="Yo", name="Eli"))
+    print(total(1, 2, 3), total(), describe(name="dana", age=17))
+    print(add_item(1), add_item(2), power_of_two(5))
+    increase()
+    increase()
+    print("COUNTER", COUNTER)
+    nums = [1, 2, 3]
+    print(total(*nums))                     # * פורס רשימה לפרמטרים
+    print(greet.__doc__, callable(greet))</pre></section>
+<section id="code12"><h2>קוד מלא: 12 שגיאות try/except - "אסור לתכנית לקרוס"</h2><pre>def safe_divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        print("cannot divide by zero")
+        return None
+
+
+def parse_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+def check_age(age):
+    if age &lt; 0:
+        raise ValueError("age cannot be negative")   # זריקת שגיאה בעצמנו
+    return age
+
+
+def demo_errors():
+    title("12 errors")
+    print(safe_divide(10, 4), safe_divide(1, 0), parse_number("12"), parse_number("abc"))
+    try:
+        check_age(-3)
+    except ValueError as error:
+        print("caught:", error)
+    try:
+        [1, 2][5]
+    except IndexError:
+        print("IndexError: no such place in list")
+    try:
+        {"a": 1}["b"]
+    except KeyError as e:
+        print("KeyError:", e)
+    try:
+        int("x")
+    except (ValueError, TypeError) as e:    # כמה סוגים יחד
+        print("bad:", e)
+    else:
+        print("no error")                   # רץ רק אם לא הייתה שגיאה
+    finally:
+        print("finally always runs")
+    try:
+        "a" + 1
+    except Exception as e:                  # תופס כל שגיאה
+        print(type(e).__name__, e)
+    # שגיאות נפוצות: ValueError, TypeError, IndexError, KeyError, ZeroDivisionError,
+    # FileNotFoundError, AttributeError, NameError</pre></section>
+<section id="code13"><h2>קוד מלא: 13 קבצים</h2><pre>def write_lines(path, lines):
+    with open(path, "w") as f:              # "w" כתיבה (מוחק את הקיים), "a" הוספה לסוף, "r" קריאה
+        for line in lines:
+            f.write(line + "\n")
+
+
+def read_lines(path):
+    """מחזיר רשימת שורות בלי \\n, או [] אם הקובץ לא קיים."""
+    try:
+        with open(path) as f:
+            return [line.rstrip("\n") for line in f]
+    except FileNotFoundError:
+        print(f"The file {path} does not exist")
+        return []
+
+
+def load_pairs(path):
+    """קובץ 'name,grade' -&gt; מילון. מדלג על שורות ריקות/שגויות, סופר כמה היו שגויות."""
+    result, bad = {}, 0
+    if not os.path.isfile(path):
+        print("file not found:", path)
+        return result, bad
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue                    # שורה ריקה - לא נחשבת שגויה
+            parts = line.split(",")
+            if len(parts) != 2:
+                bad += 1
+                continue
+            try:
+                result[parts[0].strip()] = float(parts[1])
+            except ValueError:
+                bad += 1
+    return result, bad
+
+
+def count_in_file(path):
+    """שורות, מילים, תווים בקובץ."""
+    with open(path) as f:
+        text = f.read()
+    return len(text.splitlines()), len(text.split()), len(text)
+
+
+def copy_upper(source, target):
+    with open(source) as src, open(target, "w") as dst:
+        for line in src:
+            dst.write(line.upper())
+
+
+def demo_files():
+    title("13 files")
+    write_lines("demo_grades.txt", ["dana,90", "avi,85", "", "bad line", "eli,abc", "moshe,70.5"])
+    print(read_lines("demo_grades.txt"))
+    print(load_pairs("demo_grades.txt"))    # -&gt; ({'dana': 90.0, 'avi': 85.0, 'moshe': 70.5}, 2)
+    print(read_lines("no_such_file.txt"), load_pairs("no_such_file.txt"))
+    with open("demo_grades.txt", "a") as f:
+        f.write("new,100\n")                # הוספה לסוף
+    with open("demo_grades.txt") as f:
+        first = f.readline()                # שורה אחת
+        rest = f.readlines()                # כל השאר כרשימה
+    print(repr(first), len(rest))
+    print(count_in_file("demo_grades.txt"))
+    copy_upper("demo_grades.txt", "demo_upper.txt")
+    with open("demo_upper.txt") as f:
+        print(f.read().splitlines()[:2])
+    grades, _ = load_pairs("demo_grades.txt")
+    with open("demo_report.txt", "w") as f:  # כתיבת דוח ממוין
+        for name, g in sorted(grades.items(), key=lambda kv: kv[1], reverse=True):
+            f.write(f"{name}: {g}\n")
+    print(open("demo_report.txt").read().strip().splitlines())
+    print(os.path.exists("demo_report.txt"), os.path.getsize("demo_report.txt") &gt; 0)
+    for name in ("demo_grades.txt", "demo_upper.txt", "demo_report.txt"):
+        os.remove(name)                     # מחיקת קובץ</pre></section>
+<section id="code14"><h2>קוד מלא: 14 os ו-sys.argv (פרמטרים בשורת הפקודה)</h2><pre>def argv_main_example():
+    """תבנית: python prog.py input.txt output.txt
+    ב-PyCharm: Run &gt; Edit Configurations &gt; Script parameters:  input.txt output.txt"""
+    if len(sys.argv) != 3:
+        print("usage: python prog.py &lt;source&gt; &lt;target&gt;")
+        return
+    source, target = sys.argv[1], sys.argv[2]
+    if not os.path.isfile(source):
+        print(f"The file {source} does not exist")
+        return
+    lines = read_lines(source)
+    write_lines(target, [line.upper() for line in lines])
+    print("done:", len(lines), "lines")
+
+
+def solve_exercise(line):
+    """'19 + 46' -&gt; '19 + 46 = 65', או None אם שגוי (תרגיל המחשבון של ברק גונן)."""
+    parts = line.split()
+    if len(parts) != 3 or parts[1] not in "+-*/" or len(parts[1]) != 1:
+        return None
+    try:
+        a, b = float(parts[0]), float(parts[2])
+    except ValueError:
+        return None
+    if parts[1] == "/" and b == 0:
+        return None
+    result = {"+": a + b, "-": a - b, "*": a * b, "/": a / b if b else 0}[parts[1]]
+    if result == int(result):
+        result = int(result)
+    return f"{line.strip()} = {result}"
+
+
+def demo_os_argv():
+    title("14 os / sys.argv")
+    print("sys.argv =", sys.argv[:1], "(argv[0] = the program, argv[1:] = parameters)")
+    print(os.getcwd() != "", os.path.basename("C:/a/b/file.txt"), os.path.splitext("file.txt"))
+    print(os.path.join("folder", "file.txt"), os.path.isdir("."), len(os.listdir(".")) &gt;= 0)
+    print(solve_exercise("19 + 46"), solve_exercise("20 / 4"), solve_exercise("15 / 0"), solve_exercise("abc - 5"))
+    print("argv_main_example() is the template (not run here: it needs parameters)")</pre></section>
+<section id="code15"><h2>קוד מלא: 15 list / dict / set comprehension</h2><pre>def demo_comprehension():
+    title("15 comprehension")
+    nums = [1, 2, 3, 4, 5, 6]
+    print([n * n for n in nums])                       # -&gt; [1, 4, 9, 16, 25, 36]
+    print([n for n in nums if n % 2 == 0])             # סינון
+    print(["even" if n % 2 == 0 else "odd" for n in nums[:3]])   # if-else לפני ה-for
+    print([c.upper() for c in "abc"], [len(w) for w in "hi there you".split()])
+    print({n: n * n for n in range(4)})                # dict comprehension
+    print({w[0] for w in ["apple", "avocado", "bean"]})  # set comprehension
+    print([(x, y) for x in range(2) for y in "ab"])    # מקונן
+    print([[0] * 2 for _ in range(3)], sum(n for n in nums if n &gt; 3))   # generator בתוך sum
+    words = ["Python", "is", "fun"]
+    print({w: len(w) for w in words if len(w) &gt; 2})
+    matrix = [[1, 2], [3, 4]]
+    print([[x * 10 for x in row] for row in matrix])</pre></section>
+<section id="code16"><h2>קוד מלא: 16 map / filter / zip / lambda / reduce / sorted / enumerate</h2><pre>def demo_functional():
+    title("16 map / filter / zip / lambda")
+    nums = [5, 2, 8, 1]
+    square = lambda x: x * x                           # פונקציה בשורה אחת
+    print(square(4), (lambda a, b: a + b)(2, 3))
+    print(list(map(lambda x: x * 2, nums)))            # -&gt; [10, 4, 16, 2]  (map = על כל איבר)
+    print(list(map(int, ["1", "2", "3"])), list(map(str.upper, ["a", "b"])))
+    print(list(filter(lambda x: x &gt; 2, nums)))         # -&gt; [5, 8]  (filter = רק מי שעובר)
+    print(list(filter(None, [0, 1, "", "a", None])))   # מסנן "ריקים"
+    names, grades = ["dana", "avi", "eli"], [90, 85, 70]
+    print(list(zip(names, grades)), dict(zip(names, grades)))   # zip = מצמיד לפי מקום
+    for name, g in zip(names, grades):
+        print(name, g, end="; ")
+    print()
+    print(list(map(lambda n, g: f"{n}:{g}", names, grades)))    # map על שתי רשימות
+    print(reduce(lambda a, b: a * b, [1, 2, 3, 4]))    # -&gt; 24
+    print(reduce(lambda a, b: a + b, map(int, str(104))))   # סכום ספרות בשורה אחת (שיעור ספרות)
+    print(sorted(names, key=len), sorted(names, key=lambda s: s[-1]), sorted(nums, reverse=True))
+    print(max(zip(grades, names))[1], min(names, key=len))
+    print(list(enumerate(names)), list(reversed(nums)))
+    once = map(str, nums)                    # map/filter = משתמשים פעם אחת! עוטפים ב-list
+    print(list(once), list(once))            # -&gt; ['5', ...] []
+    above = list(filter(lambda pair: pair[1] &gt;= 85, zip(names, grades)))
+    print(above, list(map(lambda p: p[0], above)))
+    print(sum(map(lambda x: x ** 2, filter(lambda x: x % 2, range(10)))))   # שילוב</pre></section>
+<section id="code17"><h2>קוד מלא: 17 מחלקות OOP</h2><pre>class Student:
+    school = "Gvahim"                       # תכונת מחלקה (משותפת לכולם)
+    count = 0
+
+    def __init__(self, name, age, grades=None):
+        if age &lt; 0:
+            raise ValueError("bad age")
+        self.name = name                    # תכונות של אובייקט
+        self.age = age
+        self.grades = list(grades) if grades else []
+        self.__secret = "hidden"            # "פרטי" (שני קווים תחתונים)
+        Student.count += 1
+
+    def add_grade(self, grade):             # פעולה פנימית (method)
+        if not 0 &lt;= grade &lt;= 100:
+            return False
+        self.grades.append(grade)
+        return True
+
+    def average(self):
+        return sum(self.grades) / len(self.grades) if self.grades else 0
+
+    def get_secret(self):                   # getter
+        return self.__secret
+
+    def set_age(self, age):                 # setter עם בדיקה
+        if age &gt;= 0:
+            self.age = age
+
+    @staticmethod
+    def is_valid_grade(g):                  # פעולה סטטית - בלי self
+        return 0 &lt;= g &lt;= 100
+
+    @classmethod
+    def from_line(cls, line):               # בנאי חלופי משורת טקסט "dana,17,90,80"
+        parts = line.split(",")
+        return cls(parts[0], int(parts[1]), [int(g) for g in parts[2:]])
+
+    def __str__(self):                      # print(obj)
+        return f"{self.name} ({self.age}) avg={self.average():.1f}"
+
+    def __repr__(self):                     # איך נראה בתוך רשימה
+        return f"Student({self.name!r})"
+
+
+def best_student(students):                 # פעולה חיצונית - מקבלת אובייקטים
+    return max(students, key=lambda s: s.average()) if students else None
+
+
+class Point:
+    def __init__(self, x=0, y=0):
+        self.x, self.y = x, y
+
+    def distance(self, other):
+        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+        self.history = []
+
+    def deposit(self, amount):
+        if amount &lt;= 0:
+            raise ValueError("amount must be positive")
+        self.balance += amount
+        self.history.append(("deposit", amount))
+
+    def withdraw(self, amount):
+        if amount &gt; self.balance:
+            return False
+        self.balance -= amount
+        self.history.append(("withdraw", amount))
+        return True
+
+
+def demo_classes():
+    title("17 classes")
+    s1 = Student("Dana", 17, [90, 80])
+    s2 = Student.from_line("Avi,18,70,100,85")
+    s1.add_grade(100)
+    print(s1, s2, s1.add_grade(150), Student.is_valid_grade(50))
+    print(s1.name, s1.grades, s1.get_secret(), Student.school, Student.count)
+    print([s1, s2], best_student([s1, s2]).name)
+    print(isinstance(s1, Student), hasattr(s1, "age"), getattr(s1, "name"), type(s1).__name__)
+    try:
+        Student("x", -1)
+    except ValueError as e:
+        print("ValueError:", e)
+    p, q = Point(0, 0), Point(3, 4)
+    print(p, q, p.distance(q))
+    acc = BankAccount("Dana", 100)
+    acc.deposit(50)
+    print(acc.withdraw(500), acc.withdraw(30), acc.balance, acc.history)</pre></section>
+<section id="code18"><h2>קוד מלא: 18 ירושה</h2><pre>class Vehicle:
+    def __init__(self, plate, hours):
+        self.plate = plate
+        self.hours = hours
+
+    def price(self):
+        return self.hours * 10
+
+    def __str__(self):
+        return f"{type(self).__name__} {self.plate}: {self.price()}"
+
+
+class Truck(Vehicle):                      # Truck יורשת מ-Vehicle
+    def __init__(self, plate, hours, weight):
+        super().__init__(plate, hours)      # קודם ה-__init__ של ההורה!
+        self.weight = weight                # ואז התכונה החדשה
+
+    def price(self):                        # דריסה (override)
+        return super().price() * 2 + (50 if self.weight &gt; 10 else 0)
+
+
+class Motorcycle(Vehicle):
+    def price(self):                        # בלי __init__ -&gt; משתמשת בשל ההורה
+        return self.hours * 5
+
+
+class Shape:
+    def area(self):
+        return 0
+
+    def __lt__(self, other):                # השוואה לפי שטח -&gt; sorted / max עובדים
+        return self.area() &lt; other.area()
+
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width, self.height = width, height
+
+    def area(self):
+        return self.width * self.height
+
+    def __str__(self):
+        return f"Rectangle {self.width}x{self.height}"
+
+
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
+
+    def __str__(self):
+        return f"Square {self.width}"
+
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return round(math.pi * self.r ** 2, 2)
+
+    def __str__(self):
+        return f"Circle r={self.r}"
+
+
+def demo_inheritance():
+    title("18 inheritance")
+    lot = [Vehicle("11-222", 3), Truck("33-444", 2, 15), Motorcycle("55", 4)]
+    for v in lot:
+        print(v)                            # כל אחד עם ה-price שלו (פולימורפיזם)
+    print(sum(v.price() for v in lot), [v.plate for v in lot if isinstance(v, Truck)])
+    print(isinstance(lot[1], Vehicle), issubclass(Truck, Vehicle), type(lot[1]) == Vehicle)
+    shapes = [Rectangle(2, 3), Square(2), Circle(1)]
+    print([str(s) for s in sorted(shapes)], str(max(shapes)), sum(s.area() for s in shapes))
+    print(Square.__mro__[1].__name__)       # מי ההורה</pre></section>
+<section id="code19"><h2>קוד מלא: 19 פונקציות קסם (magic / dunder)</h2><pre>class Money:
+    def __init__(self, amount):
+        self.amount = amount
+
+    def __str__(self):                      # str(m), print(m)
+        return f"{self.amount}$"
+
+    def __repr__(self):
+        return f"Money({self.amount})"
+
+    def __add__(self, other):               # m1 + m2
+        return Money(self.amount + other.amount)
+
+    def __sub__(self, other):               # m1 - m2
+        return Money(self.amount - other.amount)
+
+    def __mul__(self, n):                   # m * 3
+        return Money(self.amount * n)
+
+    def __eq__(self, other):                # m1 == m2
+        return isinstance(other, Money) and self.amount == other.amount
+
+    def __lt__(self, other):                # m1 &lt; m2  (וגם sorted, min, max)
+        return self.amount &lt; other.amount
+
+    def __le__(self, other):
+        return self.amount &lt;= other.amount
+
+    def __hash__(self):                     # כדי שיהיה אפשר לשים ב-set / מפתח מילון
+        return hash(self.amount)
+
+    def __bool__(self):                     # if m:
+        return self.amount != 0
+
+
+class Playlist:
+    def __init__(self, songs=None):
+        self.songs = list(songs or [])
+
+    def __len__(self):                      # len(p)
+        return len(self.songs)
+
+    def __getitem__(self, i):               # p[0], וגם for song in p
+        return self.songs[i]
+
+    def __contains__(self, song):           # "x" in p
+        return song in self.songs
+
+    def __iter__(self):
+        return iter(self.songs)
+
+    def __call__(self):                     # p()
+        return ", ".join(self.songs)
+
+
+def demo_magic():
+    title("19 magic methods")
+    a, b = Money(10), Money(25)
+    print(a + b, b - a, a * 3, a == Money(10), a &lt; b, a &lt;= b, bool(Money(0)))
+    print(sorted([b, a]), min(a, b), len({Money(1), Money(1)}))
+    p = Playlist(["song1", "song2"])
+    print(len(p), p[0], "song2" in p, [s.upper() for s in p], p())
+    # רשימה: __init__ __str__ __repr__ __eq__ __ne__ __lt__ __le__ __gt__ __ge__ __add__ __sub__
+    #        __mul__ __truediv__ __len__ __getitem__ __setitem__ __contains__ __iter__ __call__ __hash__ __bool__</pre></section>
+<section id="code20"><h2>קוד מלא: 20 תבניות מבחן מוכנות</h2><pre>def load_store(path):
+    """קובץ 'id,name,quantity,price' -&gt; {id: [name, quantity, price]}; מדלג על שגויות; אין קובץ -&gt; {}."""
+    store = {}
+    if not os.path.isfile(path):
+        print(f"The file {path} does not exist")
+        return store
+    with open(path) as f:
+        for line in f:
+            parts = line.strip().split(",")
+            if len(parts) != 4:
+                continue
+            try:
+                store[int(parts[0])] = [parts[1], int(parts[2]), float(parts[3])]
+            except ValueError:
+                continue
+    return store
+
+
+def save_store(store, path):
+    with open(path, "w") as f:
+        for item_id, (name, qty, price) in store.items():
+            f.write(f"{item_id},{name},{qty},{price}\n")
+
+
+def menu(store, path, answers=None):
+    """תבנית תפריט: while True, input, בחירה, 0 = יציאה, טעות -&gt; הודעה וחזרה לתפריט.
+    answers = רשימת תשובות לדוגמה (כדי שהקובץ ירוץ לבד); במבחן: answers=None -&gt; input אמיתי."""
+    feed = list(answers) if answers is not None else None
+
+    def get(prompt):
+        if feed is None:
+            return input(prompt)
+        value = feed.pop(0) if feed else "0"
+        print(prompt + value)
+        return value
+
+    while True:
+        print("\n1. add  2. sell  3. show all  0. exit")
+        choice = get("Choose: ").strip()
+        if choice == "0":
+            print("Bye")
+            break
+        elif choice == "1":
+            try:
+                item_id = int(get("id: "))
+                name = get("name: ")
+                qty = int(get("quantity: "))
+                price = float(get("price: "))
+            except ValueError:
+                print("Bad number, back to menu")
+                continue
+            if item_id in store:
+                print("This id already exists")
+            else:
+                store[item_id] = [name, qty, price]
+                save_store(store, path)
+                print("Added")
+        elif choice == "2":
+            try:
+                item_id, amount = int(get("id: ")), int(get("amount: "))
+            except ValueError:
+                print("Bad number, back to menu")
+                continue
+            if item_id not in store:
+                print("No such id")
+            elif store[item_id][1] &lt; amount:
+                print("Not enough in stock")
+            else:
+                store[item_id][1] -= amount
+                save_store(store, path)
+                print("Sold")
+        elif choice == "3":
+            for item_id, (name, qty, price) in sorted(store.items(), key=lambda kv: (kv[1][1], kv[1][0])):
+                print(f"{item_id}: {name}, {qty} x {price}")
+        else:
+            print("No such option")
+
+
+def top_n(scores, n):
+    """n הגבוהים ממילון {name: score} -&gt; רשימת (name, score)."""
+    return sorted(scores.items(), key=lambda kv: kv[1], reverse=True)[:n]
+
+
+def letter_histogram(text):
+    counts = {}
+    for ch in text.lower():
+        if ch.isalpha():
+            counts[ch] = counts.get(ch, 0) + 1
+    for ch in sorted(counts):
+        print(ch, "*" * counts[ch])
+
+
+def demo_exam_patterns():
+    title("20 exam patterns")
+    with open("demo_store.txt", "w") as f:
+        f.write("101,pen,50,3.5\n102,notebook,20,12\n\nbad line\n103,eraser,abc,2\n")
+    store = load_store("demo_store.txt")
+    print(store)                            # -&gt; {101: ['pen', 50, 3.5], 102: ['notebook', 20, 12.0]}
+    menu(store, "demo_store.txt", ["1", "104", "ruler", "5", "8.9", "2", "101", "10", "7", "3", "0"])
+    print(open("demo_store.txt").read().strip().splitlines())
+    os.remove("demo_store.txt")
+    print(top_n({"a": 5, "b": 9, "c": 7}, 2))
+    letter_histogram("Hello")</pre></section>
+<section id="code21"><h2>קוד מלא: 21 טעויות נפוצות (לבדוק לפני הגשה!)</h2><pre>COMMON_MISTAKES = """
+- input() מחזיר מחרוזת: int(input()) / float(input())  בתוך try/except ValueError
+- / נותן עשרוני (5/2=2.5), // נותן שלם (5//2=2). ממוצע = sum/len
+- list.sort() מחזיר None  -&gt;  x = sorted(lst)
+- map / filter משתמשים פעם אחת -&gt; list(map(...)) אם צריך פעמיים
+- {} = מילון ריק. set ריק = set()
+- [[0]*3]*2 = אותה שורה פעמיים! נכון: [[0]*3 for _ in range(2)]
+- ברירת מחדל def f(x=[]) - באג. נכון: x=None ואז if x is None: x = []
+- ירושה: ב-__init__ של הבן קודם super().__init__(...) ואז התכונות החדשות
+- __str__ חייב להחזיר (return) מחרוזת, לא להדפיס
+- "w" מוחק את הקובץ! הוספה = "a". תמיד with open(...) as f
+- שורה מקובץ מסתיימת ב-\\n -&gt; line.strip()
+- שורות ריקות בקובץ: if not line.strip(): continue
+- if __name__ == "__main__": main()   בסוף הקובץ
+- sys.argv[0] זה שם התכנית, הפרמטרים מ-sys.argv[1]. לבדוק len(sys.argv) קודם
+- בדיקת קובץ: os.path.isfile(path) או try/except FileNotFoundError
+- להעתיק את פורמט הפלט בדיוק כמו בשאלה (רווחים, נקודתיים, סוגריים)
+"""
+
+
+def main():
+    demo_print()
+    demo_input_examples()
+    demo_numbers()
+    demo_strings()
+    demo_lists()
+    demo_tuples()
+    demo_sets()
+    demo_dicts()
+    demo_conditions()
+    demo_loops()
+    demo_functions()
+    demo_errors()
+    demo_files()
+    demo_os_argv()
+    demo_comprehension()
+    demo_functional()
+    demo_classes()
+    demo_inheritance()
+    demo_magic()
+    demo_exam_patterns()
+    title("21 common mistakes")
+    print(COMMON_MISTAKES)
+
+
+if __name__ == "__main__":
+    main()</pre></section>
+<section id="api1"><h2>כל הפונקציות המובנות (builtins)</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">abs(x, /)</td><td class="d">Return the absolute value of the argument.</td></tr><tr><td class="c">aiter(async_iterable, /)</td><td class="d">Return an AsyncIterator for an AsyncIterable object.</td></tr><tr><td class="c">all(iterable, /)</td><td class="d">Return True if bool(x) is True for all values x in the iterable.</td></tr><tr><td class="c">anext(...)</td><td class="d">async anext(aiterator[, default])</td></tr><tr><td class="c">any(iterable, /)</td><td class="d">Return True if bool(x) is True for any x in the iterable.</td></tr><tr><td class="c">ascii(obj, /)</td><td class="d">Return an ASCII-only representation of an object.</td></tr><tr><td class="c">bin(number, /)</td><td class="d">Return the binary representation of an integer.</td></tr><tr><td class="c">bool(...)</td><td class="d">bool(x) -&gt; bool</td></tr><tr><td class="c">breakpoint(...)</td><td class="d">breakpoint(*args, **kws)</td></tr><tr><td class="c">bytearray(...)</td><td class="d">bytearray(iterable_of_ints) -&gt; bytearray bytearray(string, encoding[, errors]) -&gt; bytearray bytearray(bytes_or_buffer) -&gt; mutable copy of bytes_or_buffer bytearray(int) -&gt; bytes array of size given by the parameter initi</td></tr><tr><td class="c">bytes(...)</td><td class="d">bytes(iterable_of_ints) -&gt; bytes bytes(string, encoding[, errors]) -&gt; bytes bytes(bytes_or_buffer) -&gt; immutable copy of bytes_or_buffer bytes(int) -&gt; bytes object of size given by the parameter initialized with null byte</td></tr><tr><td class="c">callable(obj, /)</td><td class="d">Return whether the object is callable (i.e., some kind of function).</td></tr><tr><td class="c">chr(i, /)</td><td class="d">Return a Unicode string of one character with ordinal i; 0 &lt;= i &lt;= 0x10ffff.</td></tr><tr><td class="c">classmethod(...)</td><td class="d">classmethod(function) -&gt; method</td></tr><tr><td class="c">compile(source, filename, mode, flags=0, dont_inherit=False, optimize=-1, *, _feature_version=-1)</td><td class="d">Compile source into a code object that can be executed by exec() or eval().</td></tr><tr><td class="c">complex(real=0, imag=0)</td><td class="d">Create a complex number from a string or numbers.</td></tr><tr><td class="c">copyright()</td><td class="d">interactive prompt objects for printing the license text, a list of contributors and the copyright notice.</td></tr><tr><td class="c">credits()</td><td class="d">interactive prompt objects for printing the license text, a list of contributors and the copyright notice.</td></tr><tr><td class="c">delattr(obj, name, /)</td><td class="d">Deletes the named attribute from the given object.</td></tr><tr><td class="c">dict(...)</td><td class="d">dict() -&gt; new empty dictionary dict(mapping) -&gt; new dictionary initialized from a mapping object's     (key, value) pairs dict(iterable) -&gt; new dictionary initialized as if via:     d = {}     for k, v in iterable:      </td></tr><tr><td class="c">dir(...)</td><td class="d">dir([object]) -&gt; list of strings</td></tr><tr><td class="c">divmod(x, y, /)</td><td class="d">Return the tuple (x//y, x%y).  Invariant: div*y + mod == x.</td></tr><tr><td class="c">enumerate(iterable, start=0)</td><td class="d">Return an enumerate object.</td></tr><tr><td class="c">eval(source, globals=None, locals=None, /)</td><td class="d">Evaluate the given source in the context of globals and locals.</td></tr><tr><td class="c">exec(source, globals=None, locals=None, /, *, closure=None)</td><td class="d">Execute the given source in the context of globals and locals.</td></tr><tr><td class="c">exit(code=None)</td><td class="d"></td></tr><tr><td class="c">filter(...)</td><td class="d">filter(function or None, iterable) --&gt; filter object</td></tr><tr><td class="c">float(x=0, /)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">format(value, format_spec='', /)</td><td class="d">Return type(value).__format__(value, format_spec)</td></tr><tr><td class="c">frozenset(...)</td><td class="d">frozenset() -&gt; empty frozenset object frozenset(iterable) -&gt; frozenset object</td></tr><tr><td class="c">getattr(...)</td><td class="d">getattr(object, name[, default]) -&gt; value</td></tr><tr><td class="c">globals()</td><td class="d">Return the dictionary containing the current scope's global variables.</td></tr><tr><td class="c">hasattr(obj, name, /)</td><td class="d">Return whether the object has an attribute with the given name.</td></tr><tr><td class="c">hash(obj, /)</td><td class="d">Return the hash value for the given object.</td></tr><tr><td class="c">help(*args, **kwds)</td><td class="d">Define the builtin 'help'.</td></tr><tr><td class="c">hex(number, /)</td><td class="d">Return the hexadecimal representation of an integer.</td></tr><tr><td class="c">id(obj, /)</td><td class="d">Return the identity of an object.</td></tr><tr><td class="c">input(prompt='', /)</td><td class="d">Read a string from standard input.  The trailing newline is stripped.</td></tr><tr><td class="c">int(...)</td><td class="d">int([x]) -&gt; integer int(x, base=10) -&gt; integer</td></tr><tr><td class="c">isinstance(obj, class_or_tuple, /)</td><td class="d">Return whether an object is an instance of a class or of a subclass thereof.</td></tr><tr><td class="c">issubclass(cls, class_or_tuple, /)</td><td class="d">Return whether 'cls' is derived from another class or is the same class.</td></tr><tr><td class="c">iter(...)</td><td class="d">iter(iterable) -&gt; iterator iter(callable, sentinel) -&gt; iterator</td></tr><tr><td class="c">len(obj, /)</td><td class="d">Return the number of items in a container.</td></tr><tr><td class="c">license()</td><td class="d">interactive prompt objects for printing the license text, a list of contributors and the copyright notice.</td></tr><tr><td class="c">list(iterable=(), /)</td><td class="d">Built-in mutable sequence.</td></tr><tr><td class="c">locals()</td><td class="d">Return a dictionary containing the current scope's local variables.</td></tr><tr><td class="c">map(...)</td><td class="d">map(func, *iterables) --&gt; map object</td></tr><tr><td class="c">max(...)</td><td class="d">max(iterable, *[, default=obj, key=func]) -&gt; value max(arg1, arg2, *args, *[, key=func]) -&gt; value</td></tr><tr><td class="c">memoryview(object)</td><td class="d">Create a new memoryview object which references the given object.</td></tr><tr><td class="c">min(...)</td><td class="d">min(iterable, *[, default=obj, key=func]) -&gt; value min(arg1, arg2, *args, *[, key=func]) -&gt; value</td></tr><tr><td class="c">next(...)</td><td class="d">next(iterator[, default])</td></tr><tr><td class="c">object()</td><td class="d">The base class of the class hierarchy.</td></tr><tr><td class="c">oct(number, /)</td><td class="d">Return the octal representation of an integer.</td></tr><tr><td class="c">open(file, mode='r', buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None)</td><td class="d">Open file and return a stream.  Raise OSError upon failure.</td></tr><tr><td class="c">ord(c, /)</td><td class="d">Return the Unicode code point for a one-character string.</td></tr><tr><td class="c">pow(base, exp, mod=None)</td><td class="d">Equivalent to base**exp with 2 arguments or base**exp % mod with 3 arguments</td></tr><tr><td class="c">print(*args, sep=' ', end='\n', file=None, flush=False)</td><td class="d">Prints the values to a stream, or to sys.stdout by default.</td></tr><tr><td class="c">property(fget=None, fset=None, fdel=None, doc=None)</td><td class="d">Property attribute.</td></tr><tr><td class="c">quit(code=None)</td><td class="d"></td></tr><tr><td class="c">range(...)</td><td class="d">range(stop) -&gt; range object range(start, stop[, step]) -&gt; range object</td></tr><tr><td class="c">repr(obj, /)</td><td class="d">Return the canonical string representation of the object.</td></tr><tr><td class="c">reversed(sequence, /)</td><td class="d">Return a reverse iterator over the values of the given sequence.</td></tr><tr><td class="c">round(number, ndigits=None)</td><td class="d">Round a number to a given precision in decimal digits.</td></tr><tr><td class="c">set(...)</td><td class="d">set() -&gt; new empty set object set(iterable) -&gt; new set object</td></tr><tr><td class="c">setattr(obj, name, value, /)</td><td class="d">Sets the named attribute on the given object to the specified value.</td></tr><tr><td class="c">slice(...)</td><td class="d">slice(stop) slice(start, stop[, step])</td></tr><tr><td class="c">sorted(iterable, /, *, key=None, reverse=False)</td><td class="d">Return a new list containing all items from the iterable in ascending order.</td></tr><tr><td class="c">staticmethod(...)</td><td class="d">staticmethod(function) -&gt; method</td></tr><tr><td class="c">str(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">sum(iterable, /, start=0)</td><td class="d">Return the sum of a 'start' value (default: 0) plus an iterable of numbers</td></tr><tr><td class="c">super(...)</td><td class="d">super() -&gt; same as super(__class__, &lt;first argument&gt;) super(type) -&gt; unbound super object super(type, obj) -&gt; bound super object; requires isinstance(obj, type) super(type, type2) -&gt; bound super object; requires issubcla</td></tr><tr><td class="c">tuple(iterable=(), /)</td><td class="d">Built-in immutable sequence.</td></tr><tr><td class="c">type(...)</td><td class="d">type(object) -&gt; the object's type type(name, bases, dict, **kwds) -&gt; a new type</td></tr><tr><td class="c">vars(...)</td><td class="d">vars([object]) -&gt; dictionary</td></tr><tr><td class="c">zip(...)</td><td class="d">zip(*iterables, strict=False) --&gt; Yield tuples until an input is exhausted.</td></tr></table></section>
+<section id="api2"><h2>כל המתודות של str</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">s.capitalize(self, /)</td><td class="d">Return a capitalized version of the string.</td></tr><tr><td class="c">s.casefold(self, /)</td><td class="d">Return a version of the string suitable for caseless comparisons.</td></tr><tr><td class="c">s.center(self, width, fillchar=' ', /)</td><td class="d">Return a centered string of length width.</td></tr><tr><td class="c">s.count(...)</td><td class="d">S.count(sub[, start[, end]]) -&gt; int</td></tr><tr><td class="c">s.encode(self, /, encoding='utf-8', errors='strict')</td><td class="d">Encode the string using the codec registered for encoding.</td></tr><tr><td class="c">s.endswith(...)</td><td class="d">S.endswith(suffix[, start[, end]]) -&gt; bool</td></tr><tr><td class="c">s.expandtabs(self, /, tabsize=8)</td><td class="d">Return a copy where all tab characters are expanded using spaces.</td></tr><tr><td class="c">s.find(...)</td><td class="d">S.find(sub[, start[, end]]) -&gt; int</td></tr><tr><td class="c">s.format(...)</td><td class="d">S.format(*args, **kwargs) -&gt; str</td></tr><tr><td class="c">s.format_map(...)</td><td class="d">S.format_map(mapping) -&gt; str</td></tr><tr><td class="c">s.index(...)</td><td class="d">S.index(sub[, start[, end]]) -&gt; int</td></tr><tr><td class="c">s.isalnum(self, /)</td><td class="d">Return True if the string is an alpha-numeric string, False otherwise.</td></tr><tr><td class="c">s.isalpha(self, /)</td><td class="d">Return True if the string is an alphabetic string, False otherwise.</td></tr><tr><td class="c">s.isascii(self, /)</td><td class="d">Return True if all characters in the string are ASCII, False otherwise.</td></tr><tr><td class="c">s.isdecimal(self, /)</td><td class="d">Return True if the string is a decimal string, False otherwise.</td></tr><tr><td class="c">s.isdigit(self, /)</td><td class="d">Return True if the string is a digit string, False otherwise.</td></tr><tr><td class="c">s.isidentifier(self, /)</td><td class="d">Return True if the string is a valid Python identifier, False otherwise.</td></tr><tr><td class="c">s.islower(self, /)</td><td class="d">Return True if the string is a lowercase string, False otherwise.</td></tr><tr><td class="c">s.isnumeric(self, /)</td><td class="d">Return True if the string is a numeric string, False otherwise.</td></tr><tr><td class="c">s.isprintable(self, /)</td><td class="d">Return True if all characters in the string are printable, False otherwise.</td></tr><tr><td class="c">s.isspace(self, /)</td><td class="d">Return True if the string is a whitespace string, False otherwise.</td></tr><tr><td class="c">s.istitle(self, /)</td><td class="d">Return True if the string is a title-cased string, False otherwise.</td></tr><tr><td class="c">s.isupper(self, /)</td><td class="d">Return True if the string is an uppercase string, False otherwise.</td></tr><tr><td class="c">s.join(self, iterable, /)</td><td class="d">Concatenate any number of strings.</td></tr><tr><td class="c">s.ljust(self, width, fillchar=' ', /)</td><td class="d">Return a left-justified string of length width.</td></tr><tr><td class="c">s.lower(self, /)</td><td class="d">Return a copy of the string converted to lowercase.</td></tr><tr><td class="c">s.lstrip(self, chars=None, /)</td><td class="d">Return a copy of the string with leading whitespace removed.</td></tr><tr><td class="c">s.maketrans(...)</td><td class="d">Return a translation table usable for str.translate().</td></tr><tr><td class="c">s.partition(self, sep, /)</td><td class="d">Partition the string into three parts using the given separator.</td></tr><tr><td class="c">s.removeprefix(self, prefix, /)</td><td class="d">Return a str with the given prefix string removed if present.</td></tr><tr><td class="c">s.removesuffix(self, suffix, /)</td><td class="d">Return a str with the given suffix string removed if present.</td></tr><tr><td class="c">s.replace(self, old, new, count=-1, /)</td><td class="d">Return a copy with all occurrences of substring old replaced by new.</td></tr><tr><td class="c">s.rfind(...)</td><td class="d">S.rfind(sub[, start[, end]]) -&gt; int</td></tr><tr><td class="c">s.rindex(...)</td><td class="d">S.rindex(sub[, start[, end]]) -&gt; int</td></tr><tr><td class="c">s.rjust(self, width, fillchar=' ', /)</td><td class="d">Return a right-justified string of length width.</td></tr><tr><td class="c">s.rpartition(self, sep, /)</td><td class="d">Partition the string into three parts using the given separator.</td></tr><tr><td class="c">s.rsplit(self, /, sep=None, maxsplit=-1)</td><td class="d">Return a list of the substrings in the string, using sep as the separator string.</td></tr><tr><td class="c">s.rstrip(self, chars=None, /)</td><td class="d">Return a copy of the string with trailing whitespace removed.</td></tr><tr><td class="c">s.split(self, /, sep=None, maxsplit=-1)</td><td class="d">Return a list of the substrings in the string, using sep as the separator string.</td></tr><tr><td class="c">s.splitlines(self, /, keepends=False)</td><td class="d">Return a list of the lines in the string, breaking at line boundaries.</td></tr><tr><td class="c">s.startswith(...)</td><td class="d">S.startswith(prefix[, start[, end]]) -&gt; bool</td></tr><tr><td class="c">s.strip(self, chars=None, /)</td><td class="d">Return a copy of the string with leading and trailing whitespace removed.</td></tr><tr><td class="c">s.swapcase(self, /)</td><td class="d">Convert uppercase characters to lowercase and lowercase characters to uppercase.</td></tr><tr><td class="c">s.title(self, /)</td><td class="d">Return a version of the string where each word is titlecased.</td></tr><tr><td class="c">s.translate(self, table, /)</td><td class="d">Replace each character in the string using the given translation table.</td></tr><tr><td class="c">s.upper(self, /)</td><td class="d">Return a copy of the string converted to uppercase.</td></tr><tr><td class="c">s.zfill(self, width, /)</td><td class="d">Pad a numeric string with zeros on the left, to fill a field of the given width.</td></tr></table></section>
+<section id="api3"><h2>כל המתודות של list</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">lst.append(self, object, /)</td><td class="d">Append object to the end of the list.</td></tr><tr><td class="c">lst.clear(self, /)</td><td class="d">Remove all items from list.</td></tr><tr><td class="c">lst.copy(self, /)</td><td class="d">Return a shallow copy of the list.</td></tr><tr><td class="c">lst.count(self, value, /)</td><td class="d">Return number of occurrences of value.</td></tr><tr><td class="c">lst.extend(self, iterable, /)</td><td class="d">Extend list by appending elements from the iterable.</td></tr><tr><td class="c">lst.index(self, value, start=0, stop=9223372036854775807, /)</td><td class="d">Return first index of value.</td></tr><tr><td class="c">lst.insert(self, index, object, /)</td><td class="d">Insert object before index.</td></tr><tr><td class="c">lst.pop(self, index=-1, /)</td><td class="d">Remove and return item at index (default last).</td></tr><tr><td class="c">lst.remove(self, value, /)</td><td class="d">Remove first occurrence of value.</td></tr><tr><td class="c">lst.reverse(self, /)</td><td class="d">Reverse *IN PLACE*.</td></tr><tr><td class="c">lst.sort(self, /, *, key=None, reverse=False)</td><td class="d">Sort the list in ascending order and return None.</td></tr></table></section>
+<section id="api4"><h2>כל המתודות של dict</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">d.clear(...)</td><td class="d">D.clear() -&gt; None.  Remove all items from D.</td></tr><tr><td class="c">d.copy(...)</td><td class="d">D.copy() -&gt; a shallow copy of D</td></tr><tr><td class="c">d.fromkeys(iterable, value=None, /)</td><td class="d">Create a new dictionary with keys from iterable and values set to value.</td></tr><tr><td class="c">d.get(self, key, default=None, /)</td><td class="d">Return the value for key if key is in the dictionary, else default.</td></tr><tr><td class="c">d.items(...)</td><td class="d">D.items() -&gt; a set-like object providing a view on D's items</td></tr><tr><td class="c">d.keys(...)</td><td class="d">D.keys() -&gt; a set-like object providing a view on D's keys</td></tr><tr><td class="c">d.pop(...)</td><td class="d">D.pop(k[,d]) -&gt; v, remove specified key and return the corresponding value.</td></tr><tr><td class="c">d.popitem(self, /)</td><td class="d">Remove and return a (key, value) pair as a 2-tuple.</td></tr><tr><td class="c">d.setdefault(self, key, default=None, /)</td><td class="d">Insert key with a value of default if key is not in the dictionary.</td></tr><tr><td class="c">d.update(...)</td><td class="d">D.update([E, ]**F) -&gt; None.  Update D from mapping/iterable E and F. If E is present and has a .keys() method, then does:  for k in E.keys(): D[k] = E[k] If E is present and lacks a .keys() method, then does:  for k, v i</td></tr><tr><td class="c">d.values(...)</td><td class="d">D.values() -&gt; an object providing a view on D's values</td></tr></table></section>
+<section id="api5"><h2>כל המתודות של set</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">s.add(...)</td><td class="d">Add an element to a set.</td></tr><tr><td class="c">s.clear(...)</td><td class="d">Remove all elements from this set.</td></tr><tr><td class="c">s.copy(...)</td><td class="d">Return a shallow copy of a set.</td></tr><tr><td class="c">s.difference(...)</td><td class="d">Return the difference of two or more sets as a new set.</td></tr><tr><td class="c">s.difference_update(...)</td><td class="d">Remove all elements of another set from this set.</td></tr><tr><td class="c">s.discard(...)</td><td class="d">Remove an element from a set if it is a member.</td></tr><tr><td class="c">s.intersection(...)</td><td class="d">Return the intersection of two sets as a new set.</td></tr><tr><td class="c">s.intersection_update(...)</td><td class="d">Update a set with the intersection of itself and another.</td></tr><tr><td class="c">s.isdisjoint(...)</td><td class="d">Return True if two sets have a null intersection.</td></tr><tr><td class="c">s.issubset(self, other, /)</td><td class="d">Test whether every element in the set is in other.</td></tr><tr><td class="c">s.issuperset(self, other, /)</td><td class="d">Test whether every element in other is in the set.</td></tr><tr><td class="c">s.pop(...)</td><td class="d">Remove and return an arbitrary set element. Raises KeyError if the set is empty.</td></tr><tr><td class="c">s.remove(...)</td><td class="d">Remove an element from a set; it must be a member.</td></tr><tr><td class="c">s.symmetric_difference(...)</td><td class="d">Return the symmetric difference of two sets as a new set.</td></tr><tr><td class="c">s.symmetric_difference_update(...)</td><td class="d">Update a set with the symmetric difference of itself and another.</td></tr><tr><td class="c">s.union(...)</td><td class="d">Return the union of sets as a new set.</td></tr><tr><td class="c">s.update(...)</td><td class="d">Update a set with the union of itself and others.</td></tr></table></section>
+<section id="api6"><h2>כל המתודות של tuple</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">t.count(self, value, /)</td><td class="d">Return number of occurrences of value.</td></tr><tr><td class="c">t.index(self, value, start=0, stop=9223372036854775807, /)</td><td class="d">Return first index of value.</td></tr></table></section>
+<section id="api7"><h2>math</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">math.acos(x, /)</td><td class="d">Return the arc cosine (measured in radians) of x.</td></tr><tr><td class="c">math.acosh(x, /)</td><td class="d">Return the inverse hyperbolic cosine of x.</td></tr><tr><td class="c">math.asin(x, /)</td><td class="d">Return the arc sine (measured in radians) of x.</td></tr><tr><td class="c">math.asinh(x, /)</td><td class="d">Return the inverse hyperbolic sine of x.</td></tr><tr><td class="c">math.atan(x, /)</td><td class="d">Return the arc tangent (measured in radians) of x.</td></tr><tr><td class="c">math.atan2(y, x, /)</td><td class="d">Return the arc tangent (measured in radians) of y/x.</td></tr><tr><td class="c">math.atanh(x, /)</td><td class="d">Return the inverse hyperbolic tangent of x.</td></tr><tr><td class="c">math.cbrt(x, /)</td><td class="d">Return the cube root of x.</td></tr><tr><td class="c">math.ceil(x, /)</td><td class="d">Return the ceiling of x as an Integral.</td></tr><tr><td class="c">math.comb(n, k, /)</td><td class="d">Number of ways to choose k items from n items without repetition and without order.</td></tr><tr><td class="c">math.copysign(x, y, /)</td><td class="d">Return a float with the magnitude (absolute value) of x but the sign of y.</td></tr><tr><td class="c">math.cos(x, /)</td><td class="d">Return the cosine of x (measured in radians).</td></tr><tr><td class="c">math.cosh(x, /)</td><td class="d">Return the hyperbolic cosine of x.</td></tr><tr><td class="c">math.degrees(x, /)</td><td class="d">Convert angle x from radians to degrees.</td></tr><tr><td class="c">math.dist(p, q, /)</td><td class="d">Return the Euclidean distance between two points p and q.</td></tr><tr><td class="c">math.e(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">math.erf(x, /)</td><td class="d">Error function at x.</td></tr><tr><td class="c">math.erfc(x, /)</td><td class="d">Complementary error function at x.</td></tr><tr><td class="c">math.exp(x, /)</td><td class="d">Return e raised to the power of x.</td></tr><tr><td class="c">math.exp2(x, /)</td><td class="d">Return 2 raised to the power of x.</td></tr><tr><td class="c">math.expm1(x, /)</td><td class="d">Return exp(x)-1.</td></tr><tr><td class="c">math.fabs(x, /)</td><td class="d">Return the absolute value of the float x.</td></tr><tr><td class="c">math.factorial(n, /)</td><td class="d">Find n!.</td></tr><tr><td class="c">math.floor(x, /)</td><td class="d">Return the floor of x as an Integral.</td></tr><tr><td class="c">math.fmod(x, y, /)</td><td class="d">Return fmod(x, y), according to platform C.</td></tr><tr><td class="c">math.frexp(x, /)</td><td class="d">Return the mantissa and exponent of x, as pair (m, e).</td></tr><tr><td class="c">math.fsum(seq, /)</td><td class="d">Return an accurate floating-point sum of values in the iterable seq.</td></tr><tr><td class="c">math.gamma(x, /)</td><td class="d">Gamma function at x.</td></tr><tr><td class="c">math.gcd(*integers)</td><td class="d">Greatest Common Divisor.</td></tr><tr><td class="c">math.hypot(...)</td><td class="d">hypot(*coordinates) -&gt; value</td></tr><tr><td class="c">math.inf(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">math.isclose(a, b, *, rel_tol=1e-09, abs_tol=0.0)</td><td class="d">Determine whether two floating-point numbers are close in value.</td></tr><tr><td class="c">math.isfinite(x, /)</td><td class="d">Return True if x is neither an infinity nor a NaN, and False otherwise.</td></tr><tr><td class="c">math.isinf(x, /)</td><td class="d">Return True if x is a positive or negative infinity, and False otherwise.</td></tr><tr><td class="c">math.isnan(x, /)</td><td class="d">Return True if x is a NaN (not a number), and False otherwise.</td></tr><tr><td class="c">math.isqrt(n, /)</td><td class="d">Return the integer part of the square root of the input.</td></tr><tr><td class="c">math.lcm(*integers)</td><td class="d">Least Common Multiple.</td></tr><tr><td class="c">math.ldexp(x, i, /)</td><td class="d">Return x * (2**i).</td></tr><tr><td class="c">math.lgamma(x, /)</td><td class="d">Natural logarithm of absolute value of Gamma function at x.</td></tr><tr><td class="c">math.log(...)</td><td class="d">log(x, [base=math.e]) Return the logarithm of x to the given base.</td></tr><tr><td class="c">math.log10(x, /)</td><td class="d">Return the base 10 logarithm of x.</td></tr><tr><td class="c">math.log1p(x, /)</td><td class="d">Return the natural logarithm of 1+x (base e).</td></tr><tr><td class="c">math.log2(x, /)</td><td class="d">Return the base 2 logarithm of x.</td></tr><tr><td class="c">math.modf(x, /)</td><td class="d">Return the fractional and integer parts of x.</td></tr><tr><td class="c">math.nan(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">math.nextafter(x, y, /, *, steps=None)</td><td class="d">Return the floating-point value the given number of steps after x towards y.</td></tr><tr><td class="c">math.perm(n, k=None, /)</td><td class="d">Number of ways to choose k items from n items without repetition and with order.</td></tr><tr><td class="c">math.pi(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">math.pow(x, y, /)</td><td class="d">Return x**y (x to the power of y).</td></tr><tr><td class="c">math.prod(iterable, /, *, start=1)</td><td class="d">Calculate the product of all the elements in the input iterable.</td></tr><tr><td class="c">math.radians(x, /)</td><td class="d">Convert angle x from degrees to radians.</td></tr><tr><td class="c">math.remainder(x, y, /)</td><td class="d">Difference between x and the closest integer multiple of y.</td></tr><tr><td class="c">math.sin(x, /)</td><td class="d">Return the sine of x (measured in radians).</td></tr><tr><td class="c">math.sinh(x, /)</td><td class="d">Return the hyperbolic sine of x.</td></tr><tr><td class="c">math.sqrt(x, /)</td><td class="d">Return the square root of x.</td></tr><tr><td class="c">math.sumprod(p, q, /)</td><td class="d">Return the sum of products of values from two iterables p and q.</td></tr><tr><td class="c">math.tan(x, /)</td><td class="d">Return the tangent of x (measured in radians).</td></tr><tr><td class="c">math.tanh(x, /)</td><td class="d">Return the hyperbolic tangent of x.</td></tr><tr><td class="c">math.tau(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">math.trunc(x, /)</td><td class="d">Truncates the Real x to the nearest Integral toward 0.</td></tr><tr><td class="c">math.ulp(x, /)</td><td class="d">Return the value of the least significant bit of the float x.</td></tr></table></section>
+<section id="api8"><h2>random</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">random.BPF(...)</td><td class="d">int([x]) -&gt; integer int(x, base=10) -&gt; integer</td></tr><tr><td class="c">random.LOG4(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">random.NV_MAGICCONST(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">random.RECIP_BPF(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">random.Random(x=None)</td><td class="d">Random number generator base class used by bound module functions.</td></tr><tr><td class="c">random.SG_MAGICCONST(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">random.SystemRandom(x=None)</td><td class="d">Alternate random number generator using sources provided by the operating system (such as /dev/urandom on Unix or CryptGenRandom on Windows).</td></tr><tr><td class="c">random.TWOPI(...)</td><td class="d">Convert a string or number to a floating-point number, if possible.</td></tr><tr><td class="c">random.betavariate(alpha, beta)</td><td class="d">Beta distribution.</td></tr><tr><td class="c">random.binomialvariate(n=1, p=0.5)</td><td class="d">Binomial random variable.</td></tr><tr><td class="c">random.choice(seq)</td><td class="d">Choose a random element from a non-empty sequence.</td></tr><tr><td class="c">random.choices(population, weights=None, *, cum_weights=None, k=1)</td><td class="d">Return a k sized list of population elements chosen with replacement.</td></tr><tr><td class="c">random.expovariate(lambd=1.0)</td><td class="d">Exponential distribution.</td></tr><tr><td class="c">random.gammavariate(alpha, beta)</td><td class="d">Gamma distribution.  Not the gamma function!</td></tr><tr><td class="c">random.gauss(mu=0.0, sigma=1.0)</td><td class="d">Gaussian distribution.</td></tr><tr><td class="c">random.getrandbits(k, /)</td><td class="d">getrandbits(k) -&gt; x.  Generates an int with k random bits.</td></tr><tr><td class="c">random.getstate()</td><td class="d">Return internal state; can be passed to setstate() later.</td></tr><tr><td class="c">random.lognormvariate(mu, sigma)</td><td class="d">Log normal distribution.</td></tr><tr><td class="c">random.normalvariate(mu=0.0, sigma=1.0)</td><td class="d">Normal distribution.</td></tr><tr><td class="c">random.paretovariate(alpha)</td><td class="d">Pareto distribution.  alpha is the shape parameter.</td></tr><tr><td class="c">random.randbytes(n)</td><td class="d">Generate n random bytes.</td></tr><tr><td class="c">random.randint(a, b)</td><td class="d">Return random integer in range [a, b], including both end points.         </td></tr><tr><td class="c">random.random()</td><td class="d">random() -&gt; x in the interval [0, 1).</td></tr><tr><td class="c">random.randrange(start, stop=None, step=1)</td><td class="d">Choose a random item from range(stop) or range(start, stop[, step]).</td></tr><tr><td class="c">random.sample(population, k, *, counts=None)</td><td class="d">Chooses k unique random elements from a population sequence.</td></tr><tr><td class="c">random.seed(a=None, version=2)</td><td class="d">Initialize internal state from a seed.</td></tr><tr><td class="c">random.setstate(state)</td><td class="d">Restore internal state from object returned by getstate().</td></tr><tr><td class="c">random.shuffle(x)</td><td class="d">Shuffle list x in place, and return None.</td></tr><tr><td class="c">random.triangular(low=0.0, high=1.0, mode=None)</td><td class="d">Triangular distribution.</td></tr><tr><td class="c">random.uniform(a, b)</td><td class="d">Get a random number in the range [a, b) or [a, b] depending on rounding.</td></tr><tr><td class="c">random.vonmisesvariate(mu, kappa)</td><td class="d">Circular data distribution.</td></tr><tr><td class="c">random.weibullvariate(alpha, beta)</td><td class="d">Weibull distribution.</td></tr></table></section>
+<section id="api9"><h2>os.path</h2><table><tr><th>פונקציה</th><th>תיעוד (מפייתון עצמו)</th></tr><tr><td class="c">os.path.abspath(path)</td><td class="d">Return the absolute version of a path.</td></tr><tr><td class="c">os.path.altsep(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.basename(p)</td><td class="d">Returns the final component of a pathname</td></tr><tr><td class="c">os.path.commonpath(paths)</td><td class="d">Given a sequence of path names, returns the longest common sub-path.</td></tr><tr><td class="c">os.path.commonprefix(m)</td><td class="d">Given a list of pathnames, returns the longest common leading component</td></tr><tr><td class="c">os.path.curdir(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.defpath(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.devnull(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.dirname(p)</td><td class="d">Returns the directory component of a pathname</td></tr><tr><td class="c">os.path.exists(path)</td><td class="d">Test whether a path exists.  Returns False for broken symbolic links.</td></tr><tr><td class="c">os.path.expanduser(path)</td><td class="d">Expand ~ and ~user constructs.</td></tr><tr><td class="c">os.path.expandvars(path)</td><td class="d">Expand shell variables of the forms $var, ${var} and %var%.</td></tr><tr><td class="c">os.path.extsep(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.genericpath(...)</td><td class="d">Path operations common to more than one OS Do not use directly.  The OS specific modules import the appropriate functions from this module themselves.</td></tr><tr><td class="c">os.path.getatime(filename)</td><td class="d">Return the last access time of a file, reported by os.stat().</td></tr><tr><td class="c">os.path.getctime(filename)</td><td class="d">Return the metadata change time of a file, reported by os.stat().</td></tr><tr><td class="c">os.path.getmtime(filename)</td><td class="d">Return the last modification time of a file, reported by os.stat().</td></tr><tr><td class="c">os.path.getsize(filename)</td><td class="d">Return the size of a file, reported by os.stat().</td></tr><tr><td class="c">os.path.isabs(s)</td><td class="d">Test whether a path is absolute</td></tr><tr><td class="c">os.path.isdevdrive(path)</td><td class="d">Determines whether the specified path is on a Windows Dev Drive.</td></tr><tr><td class="c">os.path.isdir(s)</td><td class="d">Return true if the pathname refers to an existing directory.</td></tr><tr><td class="c">os.path.isfile(path)</td><td class="d">Test whether a path is a regular file</td></tr><tr><td class="c">os.path.isjunction(path)</td><td class="d">Test whether a path is a junction</td></tr><tr><td class="c">os.path.islink(path)</td><td class="d">Test whether a path is a symbolic link</td></tr><tr><td class="c">os.path.ismount(path)</td><td class="d">Test whether a path is a mount point (a drive root, the root of a share, or a mounted volume)</td></tr><tr><td class="c">os.path.join(path, *paths)</td><td class="d"></td></tr><tr><td class="c">os.path.lexists(path)</td><td class="d">Test whether a path exists.  Returns True for broken symbolic links</td></tr><tr><td class="c">os.path.normcase(s)</td><td class="d">Normalize case of pathname.</td></tr><tr><td class="c">os.path.normpath(path)</td><td class="d">Normalize path, eliminating double slashes, etc.</td></tr><tr><td class="c">os.path.os(...)</td><td class="d">OS routines for NT or Posix depending on what system we're on.</td></tr><tr><td class="c">os.path.pardir(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.pathsep(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.realpath(path, *, strict=False)</td><td class="d"></td></tr><tr><td class="c">os.path.relpath(path, start=None)</td><td class="d">Return a relative version of a path</td></tr><tr><td class="c">os.path.samefile(f1, f2)</td><td class="d">Test whether two pathnames reference the same actual file or directory</td></tr><tr><td class="c">os.path.sameopenfile(fp1, fp2)</td><td class="d">Test whether two open file objects reference the same file</td></tr><tr><td class="c">os.path.samestat(s1, s2)</td><td class="d">Test whether two stat buffers reference the same file</td></tr><tr><td class="c">os.path.sep(...)</td><td class="d">str(object='') -&gt; str str(bytes_or_buffer[, encoding[, errors]]) -&gt; str</td></tr><tr><td class="c">os.path.split(p)</td><td class="d">Split a pathname.</td></tr><tr><td class="c">os.path.splitdrive(p)</td><td class="d">Split a pathname into drive/UNC sharepoint and relative path specifiers. Returns a 2-tuple (drive_or_unc, path); either part may be empty.</td></tr><tr><td class="c">os.path.splitext(p)</td><td class="d">Split the extension from a pathname.</td></tr><tr><td class="c">os.path.splitroot(p)</td><td class="d">Split a pathname into drive, root and tail. The drive is defined exactly as in splitdrive(). On Windows, the root may be a single path separator or an empty string. The tail contains anything after the root. For example:</td></tr><tr><td class="c">os.path.stat(...)</td><td class="d">Constants/functions for interpreting results of os.stat() and os.lstat().</td></tr><tr><td class="c">os.path.supports_unicode_filenames(...)</td><td class="d">bool(x) -&gt; bool</td></tr><tr><td class="c">os.path.sys(...)</td><td class="d">This module provides access to some objects used or maintained by the interpreter and to functions that interact strongly with the interpreter.</td></tr></table></section></main>
+<script>
+document.querySelectorAll('pre').forEach(function (pre) {
+  var wrap = document.createElement('div'); wrap.className = 'wrap';
+  pre.parentNode.insertBefore(wrap, pre); wrap.appendChild(pre);
+  var b = document.createElement('button'); b.className = 'cp'; b.textContent = 'העתק';
+  b.onclick = function () {
+    var t = document.createElement('textarea'); t.value = pre.textContent; document.body.appendChild(t);
+    t.select(); try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+    if (navigator.clipboard) { navigator.clipboard.writeText(pre.textContent).catch(function () {}); }
+    b.textContent = 'הועתק!'; b.classList.add('ok');
+    setTimeout(function () { b.textContent = 'העתק'; b.classList.remove('ok'); }, 1200);
+  };
+  wrap.appendChild(b);
+});
+document.getElementById('q').addEventListener('input', function () {
+  var q = this.value.toLowerCase();
+  document.querySelectorAll('tr').forEach(function (r) {
+    if (r.querySelector('th')) return;
+    r.classList.toggle('hide', q && r.textContent.toLowerCase().indexOf(q) < 0);
+  });
+  document.querySelectorAll('.rec').forEach(function (r) {
+    r.classList.toggle('hide', q && r.textContent.toLowerCase().indexOf(q) < 0);
+  });
+  document.querySelectorAll('section').forEach(function (s) {
+    if (s.querySelector('.rec')) { s.classList.toggle('hide', q && !s.querySelector('.rec:not(.hide)')); return; }
+    var rows = s.querySelectorAll('tr:not(.hide) td').length, text = s.textContent.toLowerCase();
+    s.classList.toggle('hide', q && rows == 0 && text.indexOf(q) < 0);
+  });
+});
+</script></body></html>
